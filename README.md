@@ -49,9 +49,6 @@ notifications.
 - Light / dark terminal palette (or follow the system).
 - 10 languages, following the system: English, 简体中文, 繁體中文, 한국어, 日本語, Italiano,
   Русский, Français, Español, Português.
-- Designed for tablets such as the OPPO Pad Mini (phones work too): list and terminal side by side,
-  collapsible list.
-- A small game is hidden somewhere in the About page.
 
 ## wmux version support
 
