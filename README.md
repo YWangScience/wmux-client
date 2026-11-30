@@ -89,7 +89,17 @@ Then pair from the app: scan the QR code shown by wmux ("Pair a phone…"), ente
 8-character code, or choose SSH and enter the host. Devices can be revoked from wmux's
 "Paired devices…".
 
-## Download and build
+## Download
+
+Get the latest build from [Releases](https://github.com/YWangScience/wmux-client/releases):
+
+- **Android**: `wmux-Remote-<version>-android.apk` — allow "Install unknown apps" for your browser or
+  file manager, then open the APK.
+- **macOS** (Apple silicon, macOS 14+): `wmux-Remote-<version>-macOS-arm64.zip` — unzip and move
+  `wmux Remote.app` to Applications. The app is not notarized: the first time, right-click → Open
+  (or run `xattr -dr com.apple.quarantine "/Applications/wmux Remote.app"`).
+
+## Build
 
 **Android** (Android 8.0+, API 26; JDK 17, Android SDK 35):
 
@@ -98,13 +108,16 @@ Then pair from the app: scan the QR code shown by wmux ("Pair a phone…"), ente
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+A signed release APK: `./gradlew :app:assembleRelease -PwmuxKeystore=/path/to/key.jks
+-PwmuxKeystorePassword=… -PwmuxKeyAlias=… -PwmuxKeyPassword=…` (without these properties the
+release APK is unsigned).
+
 **macOS** (macOS 14+, Apple silicon; Xcode Command Line Tools are enough):
 
 ```bash
 mac/scripts/build-app.sh        # → ~/.cache/wmux-mac/wmux Remote.app (ad-hoc signed)
 ```
 
-The app is ad-hoc signed: on another Mac open it with right-click → Open the first time.
 
 Tests: `./gradlew :app:testDebugUnitTest` and `swift run --package-path mac WmuxSelfTest`.
 

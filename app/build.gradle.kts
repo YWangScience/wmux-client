@@ -13,12 +13,27 @@ android {
         applicationId = "io.github.wmuxandroid"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1"
     }
 
+    // Release signing: pass your own key with -PwmuxKeystore=/path/to/key.jks -PwmuxKeystorePassword=…
+    // -PwmuxKeyAlias=… -PwmuxKeyPassword=… (or the same names in ~/.gradle/gradle.properties).
+    // Without them the release APK is unsigned.
+    val keystorePath = findProperty("wmuxKeystore") as String?
+    if (keystorePath != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = findProperty("wmuxKeystorePassword") as String?
+                keyAlias = findProperty("wmuxKeyAlias") as String?
+                keyPassword = findProperty("wmuxKeyPassword") as String?
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

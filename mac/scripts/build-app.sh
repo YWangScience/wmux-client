@@ -27,8 +27,11 @@ mkdir -p "$out"
 "$here/sync-app-icons.sh"
 
 echo "==> swift build (release, arm64)"
-swift build -c release --arch arm64 --package-path "$pkg" --scratch-path "$scratch" --product "$exe"
-bin="$(swift build -c release --arch arm64 --package-path "$pkg" --scratch-path "$scratch" --show-bin-path)"
+# Source paths compiled into the binary (#file in diagnostics) are rewritten to a neutral prefix,
+# so the build machine's directory layout never ships.
+prefix_map=(-Xswiftc -file-prefix-map -Xswiftc "$repo=wmux-client" -Xswiftc -debug-prefix-map -Xswiftc "$repo=wmux-client")
+swift build -c release --arch arm64 --package-path "$pkg" --scratch-path "$scratch" --product "$exe" "${prefix_map[@]}"
+bin="$(swift build -c release --arch arm64 --package-path "$pkg" --scratch-path "$scratch" --show-bin-path "${prefix_map[@]}")"
 [ -x "$bin/$exe" ] || { echo "missing $bin/$exe" >&2; exit 1; }
 [ -d "$bin/$resbundle" ] || { echo "missing $bin/$resbundle" >&2; exit 1; }
 
@@ -36,6 +39,8 @@ echo "==> assembling $app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin/$exe" "$app/Contents/MacOS/$exe"
+# Drop debug symbol stabs (they name the build machine's object-file paths); the app needs none.
+strip -S "$app/Contents/MacOS/$exe"
 # The SwiftPM resource bundle goes in Contents/Resources (the app looks there first; a bundle in the
 # .app root would break code signing). ditto drops any AppleDouble files.
 ditto --norsrc --noextattr "$bin/$resbundle" "$app/Contents/Resources/$resbundle"
@@ -59,7 +64,9 @@ if [ ! -f "$icns" ] || [ "$here/make-icon.swift" -nt "$icns" ]; then
 fi
 cp "$icns" "$app/Contents/Resources/AppIcon.icns"
 
-version="$(git -C "$repo" describe --tags --always 2>/dev/null || echo 0.1)"
+# Marketing version and build number (keep in step with app/build.gradle.kts versionName/versionCode).
+short_version="0.1"
+version="2"
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -76,7 +83,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>$display_name</string>
   <key>CFBundleDisplayName</key><string>$display_name</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1</string>
+  <key>CFBundleShortVersionString</key><string>$short_version</string>
   <key>CFBundleVersion</key><string>$version</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
