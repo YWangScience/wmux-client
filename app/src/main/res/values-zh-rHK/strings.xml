@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">wmux Remote</string>
+
+    <!-- common -->
+    <string name="back">返回</string>
+    <string name="cancel">取消</string>
+    <string name="ok">確定</string>
+    <string name="more">更多</string>
+    <string name="refresh">重新整理</string>
+    <string name="retry">重試</string>
+    <string name="switch_computer">切換電腦</string>
+
+    <!-- errors -->
+    <string name="err_revoked">此裝置已在電腦上被移除，請重新配對。</string>
+    <string name="err_unknown_device">電腦已無法辨識此裝置，請重新配對。</string>
+    <string name="err_read_only">此裝置在該電腦上僅有檢視權限。</string>
+    <string name="err_http">HTTP %1$d：%2$s</string>
+    <string name="err_unknown_host">找不到這台電腦。平板上的 Tailscale 是否已連線？名稱是否正確？</string>
+    <string name="err_timeout">電腦未及時回應。</string>
+    <string name="err_connect">無法連線。電腦上是否正在執行 wmux web？兩邊的 Tailscale 是否都已連線？</string>
+    <string name="err_tls">安全連線失敗：%1$s</string>
+    <string name="err_network">網路錯誤：%1$s</string>
+
+    <!-- computers -->
+    <string name="computers_title">電腦</string>
+    <string name="computers_add">新增電腦</string>
+    <string name="computers_manage">管理電腦…</string>
+    <string name="computers_empty">尚未新增電腦。配對一台執行 wmux 的電腦，即可在這裡檢視它的窗格。</string>
+    <string name="computer_needs_pairing">需要配對</string>
+    <string name="computer_rename">重新命名</string>
+    <string name="computer_repair">重新配對</string>
+    <string name="computer_remove">移除</string>
+    <string name="computer_forget_host_key">忘記 SSH 主機金鑰</string>
+    <string name="computer_forget_host_key_body">只有在你清楚 %1$s 的主機金鑰為何變更時（例如重新安裝了系統）才這麼做。下次連線時會要求你確認新的指紋。</string>
+    <string name="computer_remove_title">要移除 %1$s 嗎？</string>
+    <string name="computer_remove_body">裝置權杖將從本機刪除。為了安全起見，也請在電腦上的 wmux 中撤銷此裝置。</string>
+
+    <!-- pairing -->
+    <string name="pair_title">新增電腦</string>
+    <string name="pair_title_repair">重新配對</string>
+    <string name="pair_scan">掃描配對 QR Code</string>
+    <string name="pair_scan_prompt">掃描 wmux 中「Pair a phone…」顯示的 QR Code</string>
+    <string name="pair_scan_hint">在電腦上開啟 wmux → Remote →「Pair a phone…」，然後掃描 QR Code。QR Code 內含位址與一次性配對碼。</string>
+    <string name="pair_or_manual">或手動輸入</string>
+    <string name="pair_url">電腦位址</string>
+    <string name="pair_url_hint">例如 https://my-mac.tail1234.ts.net（tailscale serve）或 http://100.x.y.z:7681</string>
+    <string name="pair_code">配對碼</string>
+    <string name="pair_code_hint">wmux 顯示的 8 位配對碼（10 分鐘內有效，僅能使用一次）</string>
+    <string name="pair_name">名稱（選填）</string>
+    <string name="pair_name_hint">這台電腦在 App 中顯示的名稱</string>
+    <string name="pair_button">配對</string>
+    <string name="pair_scan_no_code">QR Code 中沒有配對碼，請輸入 8 位配對碼。</string>
+    <string name="pair_scan_computer_link">這是用來配對另一台電腦的連結，不適用於手機或平板。請改用「Pair a phone…」。</string>
+    <string name="pair_scan_invalid">這不是 wmux 的配對 QR Code。</string>
+    <string name="pair_err_bad_url">請輸入電腦位址，例如 https://my-mac.tail1234.ts.net</string>
+    <string name="pair_err_bad_code">配對碼為 8 位：字母 A–Z 與數字 2–9（不含 0、O、1、I）。</string>
+    <string name="pair_err_invalid">配對碼錯誤。</string>
+    <plurals name="pair_err_invalid_left">
+        <item quantity="other">配對碼錯誤，還可嘗試 %1$d 次。</item>
+    </plurals>
+    <string name="pair_err_expired">配對碼已過期或已被使用。wmux 會顯示新的配對碼，請輸入新的配對碼。</string>
+    <string name="pair_err_too_many">錯誤次數過多。請等待 wmux 顯示新的配對碼（最多 30 秒）後再試一次。</string>
+    <string name="pair_err_insecure">電腦拒絕透過網路上的明文 HTTP 連線進行配對。請用 `wmux web --tailscale` 啟動，並透過 https://….ts.net 位址配對。</string>
+    <string name="pair_err_server">電腦無法儲存配對資訊。配對碼仍然有效，請再試一次。</string>
+    <string name="pair_err_not_wmux">該位址沒有 wmux 配對服務，請檢查位址與連接埠。</string>
+    <string name="pair_security_note">裝置權杖已加密儲存在本機。你可以隨時在電腦上的 wmux 中撤銷它。</string>
+
+    <!-- help -->
+    <string name="help_title">設定電腦</string>
+    <string name="help_step1">1. 在電腦與這台平板上安裝 Tailscale，登入同一個 tailnet，並啟用 MagicDNS 與 HTTPS 憑證。</string>
+    <string name="help_step2">2. 在電腦上啟動 wmux web 伺服器：</string>
+    <string name="help_step2_note">--tailscale 會透過 HTTPS 提供服務，位址為 https://&lt;電腦名稱&gt;.&lt;tailnet&gt;.ts.net。--allow-input 允許這台平板在窗格中輸入（未加上則僅能檢視）。</string>
+    <string name="help_step3">3. 在 wmux 中開啟 Remote →「Pair a phone…」，輸入名稱，顯示 QR Code／8 位配對碼。</string>
+    <string name="help_step4">4. 在這裡點選「新增電腦」，掃描 QR Code（或手動輸入位址與配對碼）。</string>
+
+    <!-- liveness -->
+    <string name="live_busy">工作中</string>
+    <string name="live_tool">執行工具</string>
+    <string name="live_tool_named">執行 %1$s</string>
+    <string name="live_awaiting_permission">等待核准</string>
+    <string name="live_awaiting_input">等你回覆</string>
+    <string name="live_idle">閒置</string>
+
+    <!-- fleet -->
+    <string name="fleet_needs_attention">需要處理（%1$d）</string>
+    <string name="fleet_no_workspace">無工作區</string>
+    <string name="fleet_new_pane">新增窗格</string>
+    <string name="fleet_new_pane_here">在此工作區新增窗格</string>
+    <string name="fleet_empty">這台電腦上沒有執行中的窗格。</string>
+    <string name="fleet_recovering">復原中</string>
+    <string name="fleet_pending">%1$d 項待處理</string>
+    <string name="fleet_read_only">僅供檢視：這台電腦的 wmux web 未加上 --allow-input，只能檢視，無法輸入、新增或關閉窗格。</string>
+
+    <!-- phases -->
+    <string name="phase_needs_pairing">這台電腦尚未配對。</string>
+    <string name="phase_unauthorized_hint">請在電腦上透過「Pair a phone…」取得新的配對碼，重新配對。</string>
+    <string name="phase_update_required">請更新此 App</string>
+    <string name="phase_update_required_detail">這台電腦上的 wmux 已不再支援此 App 的通訊協定版本（App 為 v%1$d，電腦要求至少 v%2$d；wmux %3$s）。請安裝新版 App。</string>
+    <string name="phase_unreachable">無法連線至 %1$s</string>
+    <string name="phase_unreachable_hint">正在自動重試。請確認這台平板的 Tailscale 已連線，且電腦上正在執行 `wmux web --tailscale`。</string>
+
+    <!-- approvals -->
+    <string name="approval_generic">核准請求</string>
+    <string name="approval_confirm_title">確定核准高風險操作？</string>
+    <string name="approval_show_screen">顯示畫面</string>
+    <string name="approval_hide_screen">隱藏畫面</string>
+    <string name="approval_critical">高風險</string>
+    <string name="approval_open_pane">開啟</string>
+    <string name="approval_approve">核准</string>
+    <string name="approval_deny">拒絕</string>
+    <string name="approval_dismiss">取消（Esc）</string>
+    <string name="approval_decline">拒絕（Esc）</string>
+    <string name="approval_submit">送出</string>
+    <string name="approval_other">其他回答</string>
+    <string name="approval_feedback">意見回饋（選填）</string>
+    <string name="approval_sending">傳送中…</string>
+    <string name="approval_waiting">等待 Agent 處理…</string>
+    <string name="approval_step">正在回答 %1$d / %2$d…</string>
+    <string name="approval_answer_at_computer">此項無法在這裡回答，請在電腦上處理，或開啟窗格。</string>
+    <string name="approval_err_already_resolved">已經回答過了。</string>
+    <string name="approval_err_prompt_changed">畫面上的提示已變更，請確認後重新回答。</string>
+    <string name="approval_err_unverified">wmux 無法遠端確認此對話框，請在電腦上回答。</string>
+    <string name="approval_err_uncertain">回答可能已送達，也可能沒有。請先查看窗格再重試。</string>
+    <string name="approval_err_agent_unavailable">無法連線至 Agent，請再試一次。</string>
+    <string name="approval_err_gone">此請求已不存在。</string>
+    <string name="approval_err_already_resolved_by">已由 %1$s 回答。</string>
+    <string name="approval_err_unauthorized">未獲授權，請重新配對此裝置。</string>
+    <string name="approval_err_read_only">此裝置僅能檢視，請在電腦上回答。</string>
+    <string name="approval_err_prompt_gone">該提示已消失。</string>
+    <string name="approval_err_in_progress">已有回答正在進行中。</string>
+    <string name="approval_err_partial">回答中途停止，請在電腦上完成。</string>
+    <string name="approval_err_too_soon">操作太快，請稍後再試。</string>
+    <string name="approval_err_invalid_choice">該選項已失效。</string>
+    <string name="approval_err_text_too_long">文字太長，超出窗格寬度。</string>
+    <string name="approval_err_text_placeholder">文字看起來和預留位置提示相同，請換個說法。</string>
+    <string name="approval_err_text_unsafe">文字包含無法輸入的字元。</string>
+    <string name="approval_err_needs_v2">這個問題需要按多個按鍵，請在電腦上回答或取消。</string>
+    <string name="approval_err_screen_unreadable">目前無法讀取窗格內容，請在電腦上回答。</string>
+    <string name="approval_err_unsupported_agent">wmux 無法遠端回答此 Agent，請在電腦上開啟該窗格。</string>
+    <string name="approval_err_request_failed">請求失敗。</string>
+
+    <!-- pane -->
+    <string name="pane_select">請在左側選擇一個窗格</string>
+    <string name="pane_connecting">連線中…</string>
+    <string name="pane_reconnecting">重新連線中…</string>
+    <string name="pane_ended">此窗格已結束。</string>
+    <string name="pane_ended_short">已結束</string>
+    <string name="pane_gone">此窗格已不存在。</string>
+    <string name="pane_read_only">僅供檢視。若要在這裡輸入，請在電腦上以 `wmux web --allow-input` 重新啟動 wmux。</string>
+    <string name="pane_history_omitted">已省略較早的 %1$s 歷史輸出</string>
+    <string name="pane_desk_size">電腦端尺寸</string>
+    <string name="pane_approvals_waiting">Agent 正在等你處理（%1$d）</string>
+    <string name="pane_font_smaller">縮小字級</string>
+    <string name="pane_font_larger">放大字級</string>
+    <string name="pane_close">關閉窗格</string>
+    <string name="pane_close_title">要關閉 %1$s 嗎？</string>
+    <string name="pane_close_body">這會結束電腦上該窗格的 shell 以及其中正在執行的程式。</string>
+    <string name="pane_close_failed">無法關閉窗格：%1$s</string>
+    <string name="pane_create_failed">無法新增窗格：%1$s</string>
+
+    <!-- ssh -->
+    <string name="pair_tab_url">Tailscale／網址</string>
+    <string name="pair_tab_ssh">SSH（IP）</string>
+    <string name="ssh_intro">透過 IP 以 SSH 連線。App 會登入電腦、在電腦上執行 `wmux web pair`，並維持一條連到 wmux web 的加密 SSH 通道，不需要 Tailscale 或 HTTPS。</string>
+    <string name="ssh_host">主機名稱／IP</string>
+    <string name="ssh_port">連接埠</string>
+    <string name="ssh_username">使用者名稱</string>
+    <string name="ssh_auth_password">密碼</string>
+    <string name="ssh_auth_key">SSH 金鑰</string>
+    <string name="ssh_password">SSH 密碼</string>
+    <string name="ssh_password_hint">加密儲存在本機，用於重新建立通道</string>
+    <string name="ssh_no_keys">尚無金鑰，請建立或匯入</string>
+    <string name="ssh_manage_keys">管理金鑰…</string>
+    <string name="ssh_key_hint">電腦的 ~/.ssh/authorized_keys 中必須有此金鑰的公鑰。</string>
+    <string name="ssh_device_name">在電腦上顯示的裝置名稱</string>
+    <string name="ssh_device_name_hint">這台平板在 wmux 裝置清單中的名稱</string>
+    <string name="ssh_remote_port">wmux web 連接埠（選填）</string>
+    <string name="ssh_remote_port_hint">留空即自動偵測</string>
+    <string name="ssh_pair_button">連線並配對</string>
+    <string name="ssh_pairing">正在透過 SSH 連線…</string>
+    <string name="ssh_requirements">電腦需要啟用 SSH 伺服器（macOS：系統設定 → 一般 → 共享 → 遠端登入；Linux：sshd；Windows：OpenSSH 伺服器），並正在執行 `wmux web`（例如 `wmux web --allow-input`）。</string>
+    <string name="ssh_err_need_host">請輸入電腦的主機名稱或 IP 位址。</string>
+    <string name="ssh_err_bad_port">連接埠必須是 1 到 65535 之間的數字。</string>
+    <string name="ssh_err_need_user">請輸入 SSH 使用者名稱。</string>
+    <string name="ssh_err_need_key">請選擇一個 SSH 金鑰，或在「管理金鑰」中建立。</string>
+    <string name="ssh_err_need_password">請輸入 SSH 密碼。</string>
+    <string name="ssh_err_auth">SSH 登入失敗：使用者名稱、密碼或金鑰錯誤（公鑰是否已加入 ~/.ssh/authorized_keys？）。</string>
+    <string name="ssh_err_host_key_mismatch">警告：電腦的 SSH 主機金鑰已變更，可能有人正在攔截連線。如果電腦重新安裝過系統，請在電腦清單中使用「忘記 SSH 主機金鑰」。</string>
+    <string name="ssh_err_host_key_unknown">尚未確認電腦的 SSH 主機金鑰。</string>
+    <string name="ssh_err_wmux_not_found">在電腦上找不到 wmux（SSH 登入時不在 PATH 中）。請安裝 wmux，或確認 shell 設定檔已將它加入 PATH。</string>
+    <string name="ssh_err_web_not_running">電腦上未執行 wmux web。請先在電腦上執行 `wmux web --allow-input`，然後再試一次。</string>
+    <string name="ssh_err_pair_busy">電腦正在顯示配對碼（另一個配對正在進行中）。請先完成或取消，然後再試一次。</string>
+    <string name="ssh_err_pair_unsupported">電腦上的 wmux 版本太舊，不支援 SSH 配對（`wmux web pair`）。請更新 wmux，或改用 QR Code 配對。</string>
+    <string name="ssh_err_insecure">wmux 拒絕透過此連線配對（傳輸不安全）。請更新電腦上的 wmux。</string>
+    <string name="ssh_err_command_failed">電腦上的配對指令失敗：%1$s</string>
+    <string name="ssh_err_forwarding_refused">SSH 伺服器拒絕了連到 wmux web 的連接埠轉送（sshd 設定了 `AllowTcpForwarding no`？），或電腦上的 wmux web 無法連線。</string>
+    <string name="ssh_err_connect">無法透過 SSH 連線至電腦：%1$s</string>
+    <string name="ssh_hostkey_title">要信任這台電腦嗎？</string>
+    <string name="ssh_hostkey_body">首次透過 SSH 連線至 %1$s，其主機金鑰指紋為：</string>
+    <string name="ssh_hostkey_verify">如需核對，可在電腦上執行 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` 並比對。</string>
+    <string name="ssh_hostkey_trust">信任並連線</string>
+    <string name="ssh_tunnel_idle">SSH</string>
+    <string name="ssh_tunnel_connecting">SSH 連線中</string>
+    <string name="ssh_tunnel_open">SSH</string>
+    <string name="ssh_tunnel_reconnecting">SSH 重新連線中（%1$d）</string>
+    <string name="ssh_tunnel_failed">SSH 失敗</string>
+    <string name="phase_unreachable_hint_ssh">正在自動重試。請確認電腦已開機、這台平板能連線到它的 SSH 伺服器，且電腦上正在執行 `wmux web`。</string>
+    <string name="keys_title">SSH 金鑰</string>
+    <string name="keys_generate">建立 ed25519 金鑰</string>
+    <string name="keys_import">匯入金鑰</string>
+    <string name="keys_label">名稱</string>
+    <string name="keys_private_text">私鑰（OpenSSH / PEM）</string>
+    <string name="keys_passphrase">私鑰密碼（如有）</string>
+    <string name="keys_copy_public">複製公鑰</string>
+    <string name="keys_copy_command">複製指令</string>
+    <string name="keys_delete">刪除</string>
+    <string name="keys_delete_title">要刪除金鑰 %1$s 嗎？</string>
+    <string name="keys_delete_body">使用此金鑰的電腦將無法連線，直到你為它選擇其他金鑰。</string>
+    <string name="keys_howto">私鑰絕不會離開這台平板。請將公鑰加入每台電腦的 ~/.ssh/authorized_keys（在電腦上執行下方指令）。</string>
+    <string name="keys_append_hint">在電腦上執行：</string>
+    <string name="copied">已複製</string>
+
+    <!-- terminal selection / extra keys -->
+    <string name="term_copy">複製</string>
+    <string name="term_select_all">全選</string>
+    <string name="term_paste">貼上</string>
+
+    <!-- input -->
+    <string name="input_disabled_short">無法輸入：電腦需要執行 `wmux web --allow-input`。</string>
+    <string name="input_prompt_active">Agent 正在顯示核准對話框，請在上方卡片中回答（或按 Esc 關閉）。</string>
+    <string name="input_folder_trust">Agent 正在詢問是否信任此資料夾，請先在畫面上回答。</string>
+    <string name="input_not_sent">按鍵未送達（連線問題）。</string>
+    <string name="input_failed">輸入失敗：%1$s</string>
+    <string name="pane_show_list">顯示窗格清單</string>
+    <string name="pane_hide_list">隱藏窗格清單</string>
+    <string name="pane_rename">重新命名</string>
+    <string name="pane_rename_title">重新命名窗格</string>
+    <string name="pane_rename_hint">僅在此裝置生效。清除即可恢復原始名稱。</string>
+    <string name="pane_rename_original">原始名稱：%1$s</string>
+    <string name="pane_rename_clear">清除</string>
+    <string name="pane_rename_save">儲存</string>
+    <string name="pane_rename_claude">同時重新命名 Claude 工作階段（傳送 /rename）</string>
+    <string name="pane_rename_failed">無法重新命名 Claude 工作階段：%1$s</string>
+    <string name="fleet_group_move_up">上移</string>
+    <string name="fleet_group_move_down">下移</string>
+    <string name="pane_fit_width">符合寬度</string>
+    <string name="fleet_pinned">已釘選</string>
+    <string name="fleet_reset_order">使用電腦端順序</string>
+    <string name="fleet_group_rename">重新命名專案</string>
+    <string name="group_rename_title">重新命名專案</string>
+    <!-- settings -->
+    <string name="done">完成</string>
+    <string name="settings">設定</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_theme">終端機配色</string>
+    <string name="theme_system">跟隨系統</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_light">淺色</string>
+    <string name="settings_theme_hint">App 的其他介面也會隨終端機配色切換。</string>
+    <string name="settings_bg_approvals">在背景接收核准通知</string>
+    <string name="settings_bg_approvals_hint">wmux Remote 在背景執行時，會與每台已配對的電腦保持連線，並在有 Agent 等待核准時通知你。會顯示一則常駐的低優先順序通知，並耗用一些電量。</string>
+    <string name="settings_bg_approvals_denied">未開啟通知權限。請在系統設定中允許 wmux Remote 傳送通知，才能使用此功能。</string>
+
+    <!-- background approvals -->
+    <string name="notif_channel_service">背景連線</string>
+    <string name="notif_channel_service_desc">wmux Remote 在背景等待核准請求時顯示的常駐通知。</string>
+    <string name="notif_channel_approvals">核准</string>
+    <string name="notif_channel_approvals_desc">有 Agent 正在等待你核准。</string>
+    <string name="notif_service_title">正在等待核准請求</string>
+    <plurals name="notif_service_text">
+        <item quantity="other">已連線至 %1$d 台電腦</item>
+    </plurals>
+    <string name="notif_approval_title">%1$s · %2$s</string>
+    <string name="notif_approve_failed">無法回覆：%1$s</string>
+
+    <!-- turn view -->
+    <string name="view_terminal">終端機</string>
+    <string name="view_chat">對話</string>
+    <string name="chat_disabled_title">這台電腦未開啟對話檢視</string>
+    <string name="chat_disabled_body">需要在電腦上允許：在電腦上執行 `wmux web --allow-transcript`，或在桌面版 wmux 的 Remote 彈出視窗中開啟「Conversation access」（對話存取）。</string>
+    <string name="chat_unavailable">此窗格沒有可顯示的對話。</string>
+    <string name="chat_unavailable_no_hook">此窗格沒有 Agent hook。請在電腦上執行 `wmux setup-hooks`。</string>
+    <string name="chat_unavailable_pending">Agent 完成第一輪後，對話會顯示在這裡。</string>
+    <string name="chat_unavailable_not_claude">此 Agent 不提供對話記錄，請使用終端機。</string>
+    <string name="chat_load_failed">無法載入對話：%1$s</string>
+    <string name="chat_load_older">載入較早的訊息</string>
+    <string name="chat_history_start">對話開始</string>
+    <string name="chat_you">你</string>
+    <string name="chat_agent">Agent</string>
+    <string name="chat_omitted">內容過大，已省略</string>
+    <string name="chat_tool_failed">失敗</string>
+    <string name="chat_thinking">思考中…</string>
+    <string name="chat_empty">尚無訊息。</string>
+    <string name="chat_jump_newest">最新</string>
+    <!-- easter egg: about, game, app icons -->
+    <string name="settings_about">關於</string>
+    <string name="settings_app_icon">App 圖示</string>
+    <string name="about_title">關於 wmux Remote</string>
+    <string name="about_tagline">wmux 的遠端用戶端</string>
+    <string name="about_version">版本 %1$s (%2$d)</string>
+    <string name="about_licenses">開放原始碼授權</string>
+    <string name="about_license_mit">MIT 授權</string>
+    <string name="about_license_ofl">SIL 開放字型授權 1.1</string>
+    <string name="about_license_dejavu">Bitstream Vera 授權（DejaVu 修改部分：公有領域）</string>
+    <string name="about_best_score">最佳覆蓋率：%1$s</string>
+    <string name="game_title">蓋圓</string>
+    <string name="game_hint">拖曳圓片並甩出去，用三個圓片蓋住整個圓。</string>
+    <string name="game_coverage">覆蓋率</string>
+    <string name="game_percent">%1$s%%</string>
+    <string name="game_close">關閉</string>
+    <string name="game_score">得分</string>
+    <string name="game_best">最佳</string>
+    <string name="game_new_best">新紀錄！</string>
+    <string name="game_again">再來一次</string>
+    <string name="game_perfect">完美！</string>
+    <string name="game_unlocked">已解鎖 App 圖示！</string>
+    <string name="game_choose_icon">選擇圖示</string>
+    <string name="icon_picker_title">App 圖示</string>
+    <string name="icon_picker_hint">啟動器可能需要幾秒鐘才會顯示新圖示。</string>
+    <plurals name="about_taps_left">
+        <item quantity="other">還差 %1$d 次…</item>
+    </plurals>
+    <string name="icon_name_default">預設</string>
+    <string name="icon_name_cute">可愛</string>
+    <string name="icon_name_cool">酷</string>
+    <string name="icon_name_gold">黃金</string>
+    <string name="icon_name_silver">白銀</string>
+    <string name="icon_name_macaron">馬卡龍</string>
+    <string name="icon_name_minimal">簡潔</string>
+    <string name="icon_name_sparkle">閃光</string>
+    <string name="icon_name_neon">霓虹</string>
+    <string name="icon_name_flower">花朵</string>
+    <string name="icon_name_fruit">水果</string>
+    <string name="icon_name_robot">機器人</string>
+    <string name="icon_name_otter">小水獺</string>
+    <string name="icon_name_wheat">麥穗</string>
+    <string name="icon_name_pixel">像素</string>
+    <string name="icon_name_galaxy">星空</string>
+    <string name="icon_name_ocean">海洋</string>
+    <!-- /easter egg -->
+</resources>

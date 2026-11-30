@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- cool: dark gradient + mirrored shades, the prompt reflected in the lenses -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C5364"/>
+      <stop offset="0.55" stop-color="#203A43"/>
+      <stop offset="1" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22E4FF"/>
+      <stop offset="0.5" stop-color="#7B5CFF"/>
+      <stop offset="1" stop-color="#FF3D9A"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <!-- frame -->
+    
+    <path id="lensL" d="M180,410 L486,410 Q504,410 501,428 L476,606 Q468,662 412,662 L276,662 Q222,662 210,610 L170,430 Q166,410 180,410 Z" fill="url(#lens)" stroke="#0A0A0C" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M844,410 L538,410 Q520,410 523,428 L548,606 Q556,662 612,662 L748,662 Q802,662 814,610 L854,430 Q858,410 844,410 Z" fill="url(#lens)" stroke="#0A0A0C" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M150,372 L874,372 Q900,372 896,398 L888,446 L136,446 L128,398 Q124,372 150,372 Z" fill="#0A0A0C"/>
+  </g>
+  <!-- the prompt, reflected -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M286,486 L376,544 L286,602"/>
+    <path d="M598,598 L740,598"/>
+  </g>
+  <!-- shine streaks -->
+  <path d="M402,448 L454,448 L370,644 L318,644 Z" fill="#FFFFFF" opacity="0.22"/>
+  <path d="M692,448 L722,448 L638,644 L608,644 Z" fill="#FFFFFF" opacity="0.22"/>
+</svg>

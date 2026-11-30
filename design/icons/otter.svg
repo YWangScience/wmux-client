@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- otter: a sea otter floating on its back in teal water, hugging a tiny terminal tile with the prompt -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9BEBDD"/>
+      <stop offset="1" stop-color="#3FB6AA"/>
+    </linearGradient>
+    <radialGradient id="fur" cx="0.45" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#8C5634"/>
+      <stop offset="1" stop-color="#5E3519"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1D6E66" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <!-- body -->
+    <path d="M232,1024 Q222,700 512,690 Q802,700 792,1024 Z" fill="url(#fur)"/>
+    <!-- little ears, low on the sides -->
+    <ellipse cx="236" cy="360" rx="40" ry="34" fill="#5E3519"/>
+    <ellipse cx="788" cy="360" rx="40" ry="34" fill="#5E3519"/>
+    <!-- wide, flat head -->
+    <ellipse cx="512" cy="430" rx="300" ry="214" fill="url(#fur)"/>
+  </g>
+  <!-- pale face mask (sea otters have light heads) -->
+  <path d="M512,268 C660,268 760,340 770,446 C780,560 660,628 512,628 C364,628 244,560 254,446 C264,340 364,268 512,268 Z" fill="#E8D2B4"/>
+  <!-- eyes -->
+  <circle cx="404" cy="420" r="30" fill="#1E120B"/>
+  <circle cx="620" cy="420" r="30" fill="#1E120B"/>
+  <circle cx="414" cy="409" r="10" fill="#FFFFFF"/>
+  <circle cx="630" cy="409" r="10" fill="#FFFFFF"/>
+  <!-- muzzle pads -->
+  <ellipse cx="470" cy="520" rx="62" ry="46" fill="#F7EBDA"/>
+  <ellipse cx="554" cy="520" rx="62" ry="46" fill="#F7EBDA"/>
+  <!-- nose -->
+  <path d="M474,474 Q512,462 550,474 Q546,508 512,516 Q478,508 474,474 Z" fill="#2A1810"/>
+  <path d="M484,548 Q512,572 540,548" fill="none" stroke="#2A1810" stroke-width="10" stroke-linecap="round"/>
+  <!-- whiskers -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.9">
+    <path d="M410,510 L300,492"/><path d="M412,532 L304,544"/>
+    <path d="M614,510 L724,492"/><path d="M612,532 L720,544"/>
+  </g>
+  <!-- blush -->
+  <ellipse cx="340" cy="486" rx="34" ry="20" fill="#F2A28E" opacity="0.7"/>
+  <ellipse cx="684" cy="486" rx="34" ry="20" fill="#F2A28E" opacity="0.7"/>
+  <!-- the tile it holds -->
+  <rect x="334" y="618" width="356" height="226" rx="56" fill="#1B1F27" stroke="#0E1116" stroke-width="10" filter="url(#sh)"/>
+  <g fill="none" stroke="#7EE787" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M410,678 L470,730 L410,782"/>
+    <path d="M512,782 L612,782"/>
+  </g>
+  <!-- paws -->
+  <ellipse cx="342" cy="660" rx="56" ry="44" fill="#4E2C14"/>
+  <ellipse cx="682" cy="660" rx="56" ry="44" fill="#4E2C14"/>
+  <!-- water line -->
+  <path d="M0,900 C120,870 220,870 340,900 C460,930 564,930 684,900 C804,870 904,870 1024,900 L1024,1024 L0,1024 Z" fill="#2FA597" opacity="0.85"/>
+  <path d="M0,900 C120,870 220,870 340,900 C460,930 564,930 684,900 C804,870 904,870 1024,900" fill="none" stroke="#D8FFF8" stroke-width="16" stroke-linecap="round"/>
+</svg>

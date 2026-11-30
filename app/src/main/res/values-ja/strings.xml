@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">wmux Remote</string>
+
+    <!-- common -->
+    <string name="back">戻る</string>
+    <string name="cancel">キャンセル</string>
+    <string name="ok">OK</string>
+    <string name="more">その他</string>
+    <string name="refresh">更新</string>
+    <string name="retry">再試行</string>
+    <string name="switch_computer">コンピュータを切り替え</string>
+
+    <!-- errors -->
+    <string name="err_revoked">このデバイスはコンピュータ側で削除されました。もう一度ペアリングしてください。</string>
+    <string name="err_unknown_device">コンピュータがこのデバイスを認識できなくなりました。もう一度ペアリングしてください。</string>
+    <string name="err_read_only">このデバイスはそのコンピュータでは閲覧のみです。</string>
+    <string name="err_http">HTTP %1$d: %2$s</string>
+    <string name="err_unknown_host">コンピュータが見つかりません。このタブレットで Tailscale が接続されているか、名前が正しいか確認してください。</string>
+    <string name="err_timeout">コンピュータから時間内に応答がありませんでした。</string>
+    <string name="err_connect">接続できません。コンピュータで wmux web が実行中か、両方で Tailscale が接続されているか確認してください。</string>
+    <string name="err_tls">安全な接続に失敗しました: %1$s</string>
+    <string name="err_network">ネットワークエラー: %1$s</string>
+
+    <!-- computers -->
+    <string name="computers_title">コンピュータ</string>
+    <string name="computers_add">コンピュータを追加</string>
+    <string name="computers_manage">コンピュータを管理…</string>
+    <string name="computers_empty">コンピュータがまだありません。wmux を実行しているコンピュータとペアリングすると、ここにペインが表示されます。</string>
+    <string name="computer_needs_pairing">要ペアリング</string>
+    <string name="computer_rename">名前を変更</string>
+    <string name="computer_repair">再ペアリング</string>
+    <string name="computer_remove">削除</string>
+    <string name="computer_forget_host_key">SSH ホスト鍵を削除</string>
+    <string name="computer_forget_host_key_body">%1$s のホスト鍵が変わった理由（システムの再インストールなど）がわかっている場合のみ実行してください。次回の接続時に新しいフィンガープリントの確認を求められます。</string>
+    <string name="computer_remove_title">%1$s を削除しますか？</string>
+    <string name="computer_remove_body">デバイストークンはこのタブレットから削除されます。安全のため、コンピュータの wmux でもこのデバイスを取り消してください。</string>
+
+    <!-- pairing -->
+    <string name="pair_title">コンピュータを追加</string>
+    <string name="pair_title_repair">再ペアリング</string>
+    <string name="pair_scan">ペアリング QR コードをスキャン</string>
+    <string name="pair_scan_prompt">wmux の「Pair a phone…」に表示される QR コードをスキャン</string>
+    <string name="pair_scan_hint">コンピュータで wmux → Remote →「Pair a phone…」を開き、QR コードをスキャンしてください。QR コードにはアドレスとワンタイムコードが含まれています。</string>
+    <string name="pair_or_manual">または手動で入力</string>
+    <string name="pair_url">コンピュータのアドレス</string>
+    <string name="pair_url_hint">例: https://my-mac.tail1234.ts.net（tailscale serve）または http://100.x.y.z:7681</string>
+    <string name="pair_code">ペアリングコード</string>
+    <string name="pair_code_hint">wmux に表示される 8 文字（有効期間 10 分、1 回限り）</string>
+    <string name="pair_name">名前（任意）</string>
+    <string name="pair_name_hint">アプリでのこのコンピュータの表示名</string>
+    <string name="pair_button">ペアリング</string>
+    <string name="pair_scan_no_code">QR コードにペアリングコードが含まれていません。8 文字のコードを入力してください。</string>
+    <string name="pair_scan_computer_link">これは別のコンピュータをペアリングするためのリンクで、スマートフォンやタブレット用ではありません。代わりに「Pair a phone…」を使ってください。</string>
+    <string name="pair_scan_invalid">この QR コードは wmux のペアリングコードではありません。</string>
+    <string name="pair_err_bad_url">コンピュータのアドレスを入力してください（例: https://my-mac.tail1234.ts.net）</string>
+    <string name="pair_err_bad_code">コードは 8 文字で、英字 A–Z と数字 2–9 です（0、O、1、I は使いません）。</string>
+    <string name="pair_err_invalid">コードが違います。</string>
+    <plurals name="pair_err_invalid_left">
+        <item quantity="other">コードが違います。残り %1$d 回です。</item>
+    </plurals>
+    <string name="pair_err_expired">コードの有効期限が切れたか、すでに使用されています。wmux に新しいコードが表示されるので、それを入力してください。</string>
+    <string name="pair_err_too_many">間違いが多すぎます。wmux に新しいコードが表示されるまで（最大 30 秒）待ってから、もう一度お試しください。</string>
+    <string name="pair_err_insecure">コンピュータはネットワーク上の暗号化されていない HTTP でのペアリングを拒否しています。`wmux web --tailscale` で起動し、https://….ts.net のアドレスでペアリングしてください。</string>
+    <string name="pair_err_server">コンピュータがペアリング情報を保存できませんでした。コードはまだ有効です。もう一度お試しください。</string>
+    <string name="pair_err_not_wmux">そのアドレスに wmux のペアリングサービスがありません。アドレスとポートを確認してください。</string>
+    <string name="pair_security_note">デバイストークンはこのタブレットに暗号化して保存されます。コンピュータの wmux からいつでも取り消せます。</string>
+
+    <!-- help -->
+    <string name="help_title">コンピュータの設定</string>
+    <string name="help_step1">1. コンピュータとこのタブレットに Tailscale をインストールして同じ tailnet にサインインし、MagicDNS と HTTPS 証明書を有効にします。</string>
+    <string name="help_step2">2. コンピュータで wmux web サーバーを起動します:</string>
+    <string name="help_step2_note">--tailscale は https://&lt;コンピュータ&gt;.&lt;tailnet&gt;.ts.net で HTTPS 配信します。--allow-input はこのタブレットからペインへの入力を許可します（指定しない場合は閲覧のみ）。</string>
+    <string name="help_step3">3. wmux で Remote →「Pair a phone…」を開き、名前を決めて QR コード / 8 文字のコードを表示します。</string>
+    <string name="help_step4">4. ここで「コンピュータを追加」をタップし、QR コードをスキャンします（またはアドレスとコードを入力します）。</string>
+
+    <!-- liveness -->
+    <string name="live_busy">作業中</string>
+    <string name="live_tool">ツール実行中</string>
+    <string name="live_tool_named">%1$s 実行中</string>
+    <string name="live_awaiting_permission">許可待ち</string>
+    <string name="live_awaiting_input">入力待ち</string>
+    <string name="live_idle">待機中</string>
+
+    <!-- fleet -->
+    <string name="fleet_needs_attention">要対応（%1$d）</string>
+    <string name="fleet_no_workspace">ワークスペースなし</string>
+    <string name="fleet_new_pane">新規ペイン</string>
+    <string name="fleet_new_pane_here">このワークスペースに新規ペイン</string>
+    <string name="fleet_empty">このコンピュータで実行中のペインはありません。</string>
+    <string name="fleet_recovering">復旧中</string>
+    <string name="fleet_pending">%1$d 件待ち</string>
+    <string name="fleet_read_only">閲覧のみ: このコンピュータは --allow-input なしで wmux web を実行しているため、表示はできますが、入力やペインの作成・終了はできません。</string>
+
+    <!-- phases -->
+    <string name="phase_needs_pairing">このコンピュータはまだペアリングされていません。</string>
+    <string name="phase_unauthorized_hint">コンピュータの「Pair a phone…」で新しいコードを取得し、再ペアリングしてください。</string>
+    <string name="phase_update_required">アプリを更新してください</string>
+    <string name="phase_update_required_detail">このコンピュータの wmux は、このアプリのプロトコルに対応していません（アプリは v%1$d、コンピュータは v%2$d 以上が必要。wmux %3$s）。新しいバージョンのアプリをインストールしてください。</string>
+    <string name="phase_unreachable">%1$s に接続できません</string>
+    <string name="phase_unreachable_hint">自動的に再試行しています。このタブレットで Tailscale が接続されているか、コンピュータで `wmux web --tailscale` が実行中か確認してください。</string>
+
+    <!-- approvals -->
+    <string name="approval_generic">承認</string>
+    <string name="approval_confirm_title">重大な操作を承認しますか？</string>
+    <string name="approval_show_screen">画面を表示</string>
+    <string name="approval_hide_screen">画面を隠す</string>
+    <string name="approval_critical">重大</string>
+    <string name="approval_open_pane">開く</string>
+    <string name="approval_approve">承認</string>
+    <string name="approval_deny">拒否</string>
+    <string name="approval_dismiss">キャンセル（Esc）</string>
+    <string name="approval_decline">辞退（Esc）</string>
+    <string name="approval_submit">送信</string>
+    <string name="approval_other">その他の回答</string>
+    <string name="approval_feedback">フィードバック（任意）</string>
+    <string name="approval_sending">送信中…</string>
+    <string name="approval_waiting">エージェントを待っています…</string>
+    <string name="approval_step">回答中 %1$d / %2$d…</string>
+    <string name="approval_answer_at_computer">ここからは回答できません。コンピュータで回答するか、ペインを開いてください。</string>
+    <string name="approval_err_already_resolved">すでに回答済みです。</string>
+    <string name="approval_err_prompt_changed">画面上のプロンプトが変わりました。確認してからもう一度回答してください。</string>
+    <string name="approval_err_unverified">wmux はこのダイアログをリモートで確認できません。コンピュータで回答してください。</string>
+    <string name="approval_err_uncertain">回答が届いたかどうか不明です。再試行する前にペインを確認してください。</string>
+    <string name="approval_err_agent_unavailable">エージェントに接続できませんでした。もう一度お試しください。</string>
+    <string name="approval_err_gone">このリクエストはもう存在しません。</string>
+    <string name="approval_err_already_resolved_by">%1$s がすでに回答しました。</string>
+    <string name="approval_err_unauthorized">権限がありません。このデバイスを再ペアリングしてください。</string>
+    <string name="approval_err_read_only">このデバイスは閲覧のみです。コンピュータで回答してください。</string>
+    <string name="approval_err_prompt_gone">プロンプトが消えました。</string>
+    <string name="approval_err_in_progress">すでに回答を処理中です。</string>
+    <string name="approval_err_partial">回答が途中で止まりました。コンピュータで完了してください。</string>
+    <string name="approval_err_too_soon">操作が早すぎます。少し待ってからもう一度お試しください。</string>
+    <string name="approval_err_invalid_choice">その選択肢はもう無効です。</string>
+    <string name="approval_err_text_too_long">テキストがペインに対して長すぎます。</string>
+    <string name="approval_err_text_placeholder">テキストがプレースホルダーと同じように見えます。言い換えてください。</string>
+    <string name="approval_err_text_unsafe">テキストに入力できない文字が含まれています。</string>
+    <string name="approval_err_needs_v2">この質問には複数のキー入力が必要です。コンピュータで回答するか、キャンセルしてください。</string>
+    <string name="approval_err_screen_unreadable">現在ペインを読み取れません。コンピュータで回答してください。</string>
+    <string name="approval_err_unsupported_agent">wmux はこのエージェントにリモートで回答できません。コンピュータでペインを開いてください。</string>
+    <string name="approval_err_request_failed">リクエストに失敗しました。</string>
+
+    <!-- pane -->
+    <string name="pane_select">左側でペインを選択してください</string>
+    <string name="pane_connecting">接続中…</string>
+    <string name="pane_reconnecting">再接続中…</string>
+    <string name="pane_ended">このペインは終了しました。</string>
+    <string name="pane_ended_short">終了</string>
+    <string name="pane_gone">このペインはもう存在しません。</string>
+    <string name="pane_read_only">閲覧のみです。ここで入力するには、コンピュータで wmux を `wmux web --allow-input` で再起動してください。</string>
+    <string name="pane_history_omitted">以前の履歴 %1$s を省略しました</string>
+    <string name="pane_desk_size">PC サイズ</string>
+    <string name="pane_approvals_waiting">エージェントが対応を待っています（%1$d）</string>
+    <string name="pane_font_smaller">文字を小さく</string>
+    <string name="pane_font_larger">文字を大きく</string>
+    <string name="pane_close">ペインを閉じる</string>
+    <string name="pane_close_title">%1$s を閉じますか？</string>
+    <string name="pane_close_body">コンピュータ上のこのペインのシェルと、その中で実行中のものがすべて終了します。</string>
+    <string name="pane_close_failed">ペインを閉じられませんでした: %1$s</string>
+    <string name="pane_create_failed">ペインを作成できませんでした: %1$s</string>
+
+    <!-- ssh -->
+    <string name="pair_tab_url">Tailscale / URL</string>
+    <string name="pair_tab_ssh">SSH（IP）</string>
+    <string name="ssh_intro">SSH で IP 指定で接続します。アプリがログインしてコンピュータで `wmux web pair` を実行し、wmux web への暗号化された SSH トンネルを維持します。Tailscale や HTTPS は不要です。</string>
+    <string name="ssh_host">ホスト / IP</string>
+    <string name="ssh_port">ポート</string>
+    <string name="ssh_username">ユーザー名</string>
+    <string name="ssh_auth_password">パスワード</string>
+    <string name="ssh_auth_key">SSH 鍵</string>
+    <string name="ssh_password">SSH パスワード</string>
+    <string name="ssh_password_hint">このタブレットに暗号化して保存し、トンネルの再接続に使います</string>
+    <string name="ssh_no_keys">鍵がまだありません。作成またはインポートしてください</string>
+    <string name="ssh_manage_keys">鍵を管理…</string>
+    <string name="ssh_key_hint">コンピュータの ~/.ssh/authorized_keys にこの鍵の公開鍵が登録されている必要があります。</string>
+    <string name="ssh_device_name">コンピュータ上のデバイス名</string>
+    <string name="ssh_device_name_hint">wmux のデバイス一覧でのこのタブレットの表示名</string>
+    <string name="ssh_remote_port">wmux web のポート（任意）</string>
+    <string name="ssh_remote_port_hint">空欄にすると自動検出します</string>
+    <string name="ssh_pair_button">接続してペアリング</string>
+    <string name="ssh_pairing">SSH で接続中…</string>
+    <string name="ssh_requirements">コンピュータには SSH サーバー（macOS: システム設定 → 一般 → 共有 → リモートログイン、Linux: sshd、Windows: OpenSSH サーバー）と、実行中の `wmux web`（例: `wmux web --allow-input`）が必要です。</string>
+    <string name="ssh_err_need_host">コンピュータのホスト名または IP アドレスを入力してください。</string>
+    <string name="ssh_err_bad_port">ポートは 1〜65535 の数値です。</string>
+    <string name="ssh_err_need_user">SSH のユーザー名を入力してください。</string>
+    <string name="ssh_err_need_key">SSH 鍵を選択するか、「鍵を管理」で作成してください。</string>
+    <string name="ssh_err_need_password">SSH のパスワードを入力してください。</string>
+    <string name="ssh_err_auth">SSH ログインに失敗しました。ユーザー名、パスワード、または鍵が正しくありません（公開鍵は ~/.ssh/authorized_keys に登録されていますか？）。</string>
+    <string name="ssh_err_host_key_mismatch">警告: コンピュータの SSH ホスト鍵が変更されています。接続が傍受されている可能性があります。コンピュータを再インストールした場合は、コンピュータ一覧で「SSH ホスト鍵を削除」を使ってください。</string>
+    <string name="ssh_err_host_key_unknown">コンピュータの SSH ホスト鍵がまだ確認されていません。</string>
+    <string name="ssh_err_wmux_not_found">コンピュータで wmux が見つかりません（SSH ログイン時の PATH にありません）。wmux をインストールするか、シェルのプロファイルで PATH に追加されるようにしてください。</string>
+    <string name="ssh_err_web_not_running">コンピュータで wmux web が実行されていません。コンピュータで `wmux web --allow-input` を実行してから、もう一度お試しください。</string>
+    <string name="ssh_err_pair_busy">コンピュータはすでにペアリングコードを表示しています（別のペアリングが進行中です）。それを完了またはキャンセルしてから、もう一度お試しください。</string>
+    <string name="ssh_err_pair_unsupported">コンピュータの wmux が古く、SSH ペアリング（`wmux web pair`）に対応していません。wmux を更新するか、QR コードでペアリングしてください。</string>
+    <string name="ssh_err_insecure">wmux がこの接続でのペアリングを拒否しました（安全でない通信）。コンピュータの wmux を更新してください。</string>
+    <string name="ssh_err_command_failed">コンピュータでペアリングコマンドが失敗しました: %1$s</string>
+    <string name="ssh_err_forwarding_refused">SSH サーバーが wmux web へのポート転送を拒否したか（sshd の `AllowTcpForwarding no`？）、コンピュータで wmux web にアクセスできません。</string>
+    <string name="ssh_err_connect">SSH でコンピュータに接続できません: %1$s</string>
+    <string name="ssh_hostkey_title">このコンピュータを信頼しますか？</string>
+    <string name="ssh_hostkey_body">%1$s への初めての SSH 接続です。ホスト鍵のフィンガープリント:</string>
+    <string name="ssh_hostkey_verify">確認するには、コンピュータで `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` を実行して比較してください。</string>
+    <string name="ssh_hostkey_trust">信頼して接続</string>
+    <string name="ssh_tunnel_idle">SSH</string>
+    <string name="ssh_tunnel_connecting">SSH 接続中</string>
+    <string name="ssh_tunnel_open">SSH</string>
+    <string name="ssh_tunnel_reconnecting">SSH 再接続中（%1$d）</string>
+    <string name="ssh_tunnel_failed">SSH 失敗</string>
+    <string name="phase_unreachable_hint_ssh">自動的に再試行しています。コンピュータの電源が入っていること、このタブレットからその SSH サーバーにアクセスできること、そこで `wmux web` が実行中であることを確認してください。</string>
+    <string name="keys_title">SSH 鍵</string>
+    <string name="keys_generate">ed25519 鍵を作成</string>
+    <string name="keys_import">鍵をインポート</string>
+    <string name="keys_label">ラベル</string>
+    <string name="keys_private_text">秘密鍵（OpenSSH / PEM）</string>
+    <string name="keys_passphrase">パスフレーズ（ある場合）</string>
+    <string name="keys_copy_public">公開鍵をコピー</string>
+    <string name="keys_copy_command">コマンドをコピー</string>
+    <string name="keys_delete">削除</string>
+    <string name="keys_delete_title">鍵 %1$s を削除しますか？</string>
+    <string name="keys_delete_body">この鍵を使っているコンピュータは、別の鍵を選択するまで接続できなくなります。</string>
+    <string name="keys_howto">秘密鍵がこのタブレットの外に出ることはありません。各コンピュータの ~/.ssh/authorized_keys に公開鍵を追加してください（コンピュータで下のコマンドを実行します）。</string>
+    <string name="keys_append_hint">コンピュータで実行:</string>
+    <string name="copied">コピーしました</string>
+
+    <!-- terminal selection / extra keys -->
+    <string name="term_copy">コピー</string>
+    <string name="term_select_all">すべて選択</string>
+    <string name="term_paste">貼り付け</string>
+
+    <!-- input -->
+    <string name="input_disabled_short">入力は無効です: コンピュータで `wmux web --allow-input` を実行する必要があります。</string>
+    <string name="input_prompt_active">エージェントが許可ダイアログを表示しています。上のカードで回答してください（Esc で閉じることもできます）。</string>
+    <string name="input_folder_trust">エージェントがこのフォルダを信頼するか確認しています。先に画面上で回答してください。</string>
+    <string name="input_not_sent">キー入力が届きませんでした（接続の問題）。</string>
+    <string name="input_failed">入力に失敗しました: %1$s</string>
+    <string name="pane_show_list">ペイン一覧を表示</string>
+    <string name="pane_hide_list">ペイン一覧を隠す</string>
+    <string name="pane_rename">名前を変更</string>
+    <string name="pane_rename_title">ペインの名前を変更</string>
+    <string name="pane_rename_hint">このデバイスでのみ有効です。消去すると元の名前に戻ります。</string>
+    <string name="pane_rename_original">元の名前: %1$s</string>
+    <string name="pane_rename_clear">消去</string>
+    <string name="pane_rename_save">保存</string>
+    <string name="pane_rename_claude">Claude セッションの名前も変更する（/rename を送信）</string>
+    <string name="pane_rename_failed">Claude セッションの名前を変更できませんでした: %1$s</string>
+    <string name="fleet_group_move_up">上へ移動</string>
+    <string name="fleet_group_move_down">下へ移動</string>
+    <string name="pane_fit_width">幅に合わせる</string>
+    <string name="fleet_pinned">固定済み</string>
+    <string name="fleet_reset_order">コンピュータの順序に戻す</string>
+    <string name="fleet_group_rename">プロジェクト名を変更</string>
+    <string name="group_rename_title">プロジェクト名を変更</string>
+    <!-- settings -->
+    <string name="done">完了</string>
+    <string name="settings">設定</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_theme">ターミナルの配色</string>
+    <string name="theme_system">システムに合わせる</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_light">ライト</string>
+    <string name="settings_theme_hint">アプリの他の画面もターミナルの配色に従います。</string>
+    <string name="settings_bg_approvals">バックグラウンドで承認を通知</string>
+    <string name="settings_bg_approvals_hint">wmux Remote がバックグラウンドにある間も、ペアリング済みのすべてのコンピュータに接続したままにし、エージェントが承認を待っているときに通知します。控えめな常駐通知が表示され、バッテリーを多少消費します。</string>
+    <string name="settings_bg_approvals_denied">通知が許可されていません。この機能を使うには、システム設定で wmux Remote の通知を許可してください。</string>
+
+    <!-- background approvals -->
+    <string name="notif_channel_service">バックグラウンド接続</string>
+    <string name="notif_channel_service_desc">wmux Remote がバックグラウンドで承認を監視している間に表示される控えめな通知です。</string>
+    <string name="notif_channel_approvals">承認</string>
+    <string name="notif_channel_approvals_desc">エージェントがあなたの承認を待っています。</string>
+    <string name="notif_service_title">承認を監視中</string>
+    <plurals name="notif_service_text">
+        <item quantity="other">%1$d 台のコンピュータに接続中</item>
+    </plurals>
+    <string name="notif_approval_title">%1$s · %2$s</string>
+    <string name="notif_approve_failed">回答できませんでした: %1$s</string>
+
+    <!-- turn view -->
+    <string name="view_terminal">ターミナル</string>
+    <string name="view_chat">チャット</string>
+    <string name="chat_disabled_title">このコンピュータでは会話ビューがオフです</string>
+    <string name="chat_disabled_body">コンピュータ側で許可が必要です。そこで `wmux web --allow-transcript` を実行するか、デスクトップの wmux の Remote ポップオーバーで「Conversation access」をオンにしてください。</string>
+    <string name="chat_unavailable">このペインに表示できる会話はありません。</string>
+    <string name="chat_unavailable_no_hook">このペインにはエージェントのフックがありません。コンピュータで `wmux setup-hooks` を実行してください。</string>
+    <string name="chat_unavailable_pending">エージェントが最初のターンを終えると会話が表示されます。</string>
+    <string name="chat_unavailable_not_claude">このエージェントは会話を公開していません。ターミナルを使ってください。</string>
+    <string name="chat_load_failed">会話を読み込めませんでした: %1$s</string>
+    <string name="chat_load_older">以前のメッセージを読み込む</string>
+    <string name="chat_history_start">会話の先頭</string>
+    <string name="chat_you">あなた</string>
+    <string name="chat_agent">エージェント</string>
+    <string name="chat_omitted">内容を省略しました（大きすぎます）</string>
+    <string name="chat_tool_failed">失敗</string>
+    <string name="chat_thinking">思考中…</string>
+    <string name="chat_empty">メッセージはまだありません。</string>
+    <string name="chat_jump_newest">最新</string>
+    <!-- easter egg: about, game, app icons -->
+    <string name="settings_about">このアプリについて</string>
+    <string name="settings_app_icon">アプリアイコン</string>
+    <string name="about_title">wmux Remote について</string>
+    <string name="about_tagline">wmux のリモートクライアント</string>
+    <string name="about_version">バージョン %1$s (%2$d)</string>
+    <string name="about_licenses">オープンソースライセンス</string>
+    <string name="about_license_mit">MIT ライセンス</string>
+    <string name="about_license_ofl">SIL Open Font License 1.1</string>
+    <string name="about_license_dejavu">Bitstream Vera ライセンス（DejaVu の変更部分はパブリックドメイン）</string>
+    <string name="about_best_score">ベストカバー率：%1$s</string>
+    <string name="game_title">円をおおえ</string>
+    <string name="game_hint">ディスクをドラッグしてはじき、3 枚で円をすべておおいましょう。</string>
+    <string name="game_coverage">カバー率</string>
+    <string name="game_percent">%1$s%%</string>
+    <string name="game_close">閉じる</string>
+    <string name="game_score">スコア</string>
+    <string name="game_best">ベスト</string>
+    <string name="game_new_best">新記録！</string>
+    <string name="game_again">もう一度</string>
+    <string name="game_perfect">パーフェクト！</string>
+    <string name="game_unlocked">アプリアイコンが解放されました！</string>
+    <string name="game_choose_icon">アイコンを選ぶ</string>
+    <string name="icon_picker_title">アプリアイコン</string>
+    <string name="icon_picker_hint">ランチャーに新しいアイコンが表示されるまで数秒かかることがあります。</string>
+    <plurals name="about_taps_left">
+        <item quantity="other">あと %1$d 回…</item>
+    </plurals>
+    <string name="icon_name_default">デフォルト</string>
+    <string name="icon_name_cute">キュート</string>
+    <string name="icon_name_cool">クール</string>
+    <string name="icon_name_gold">ゴールド</string>
+    <string name="icon_name_silver">シルバー</string>
+    <string name="icon_name_macaron">マカロン</string>
+    <string name="icon_name_minimal">ミニマル</string>
+    <string name="icon_name_sparkle">きらめき</string>
+    <string name="icon_name_neon">ネオン</string>
+    <string name="icon_name_flower">フラワー</string>
+    <string name="icon_name_fruit">フルーツ</string>
+    <string name="icon_name_robot">ロボット</string>
+    <string name="icon_name_otter">カワウソ</string>
+    <string name="icon_name_wheat">麦の穂</string>
+    <string name="icon_name_pixel">ピクセル</string>
+    <string name="icon_name_galaxy">銀河</string>
+    <string name="icon_name_ocean">海</string>
+    <!-- /easter egg -->
+</resources>

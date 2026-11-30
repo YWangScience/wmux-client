@@ -1,0 +1,70 @@
+/* wmux Android terminal page. Bundled fonts (licenses in licenses/):
+ *   JetBrains Mono (full, OFL 1.1) — primary monospace;
+ *   symbol fallbacks subset to U+2000-2BFF: DejaVu Sans Mono (Bitstream Vera / public domain),
+ *   Noto Sans Symbols 2, Noto Sans Symbols, Noto Sans Math (OFL 1.1);
+ *   Symbols Nerd Font Mono (MIT; icons under their own licenses) for prompt icons (PUA).
+ * Every glyph an agent TUI draws (⏵⏵ ⎿ ✳ ⏺ ⠋ …) then renders the same on every device instead of
+ * depending on what the vendor ROM ships. CJK and emoji still come from the system. */
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: block;
+  src: url('fonts/jetbrains-mono-regular.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: block;
+  src: url('fonts/jetbrains-mono-bold.woff2') format('woff2'); }
+@font-face { font-family: 'WM DejaVu Symbols'; font-display: block;
+  src: url('fonts/dejavu-sans-mono-symbols.woff2') format('woff2'); unicode-range: U+2000-2BFF, U+2E00-2E7F; }
+@font-face { font-family: 'WM Noto Symbols 2'; font-display: block;
+  src: url('fonts/noto-sans-symbols2.woff2') format('woff2'); unicode-range: U+2000-2BFF, U+2E00-2E7F; }
+@font-face { font-family: 'WM Noto Symbols'; font-display: block;
+  src: url('fonts/noto-sans-symbols.woff2') format('woff2'); unicode-range: U+2000-2BFF, U+2E00-2E7F; }
+@font-face { font-family: 'WM Noto Math'; font-display: block;
+  src: url('fonts/noto-sans-math-symbols.woff2') format('woff2'); unicode-range: U+2190-2BFF; }
+@font-face { font-family: 'WM Nerd Symbols'; font-display: block;
+  src: url('fonts/symbols-nerd-font-mono.woff2') format('woff2'); unicode-range: U+E000-F8FF, U+F0000-F1FFF; }
+
+:root { --bg: #151517; --accent: #E8A33D; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  /* All gestures are owned by terminal.js (scroll, pinch, long-press select). */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#wrap {
+  position: absolute;
+  inset: 0;
+  padding: 4px 2px 2px 6px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+/* Daemon-dictated geometry that does not fit even at the minimum font: allow a pan. */
+#wrap.pan { overflow: auto; scrollbar-width: none; }
+#wrap.pan::-webkit-scrollbar { display: none; }
+
+#term { width: 100%; height: 100%; }
+#term.fixed { width: max-content; height: max-content; }
+
+.xterm .xterm-viewport { background-color: var(--bg) !important; scrollbar-width: none; }
+.xterm .xterm-viewport::-webkit-scrollbar { display: none; }
+/* Never let Chromium's own caret / selection UI show on the helper textarea. */
+.xterm .xterm-helper-textarea { caret-color: transparent; }
+
+#ime {
+  position: absolute;
+  display: none;
+  z-index: 20;
+  pointer-events: none;
+  white-space: pre;
+  color: #FFFFFF;
+  background: #2A2A31;
+  border-bottom: 2px solid var(--accent);
+  padding: 0 1px;
+}

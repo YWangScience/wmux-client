@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- minimal: monochrome, an outlined tile and a sharp-cornered prompt -->
+  <rect width="1024" height="1024" fill="#F6F6F4"/>
+  <rect x="216" y="216" width="592" height="592" rx="148" fill="none" stroke="#111111" stroke-width="30"/>
+  <path d="M362,392 L482,512 L362,632" fill="none" stroke="#111111" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="540" y="604" width="128" height="56" fill="#111111"/>
+</svg>

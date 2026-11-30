@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Users may point the app at plain http://100.x.y.z:7681 tailnet addresses (WireGuard already
+     encrypts the link), so cleartext is allowed. HTTPS via `tailscale serve` is still recommended. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

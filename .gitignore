@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+._*
+captures/
+.kotlin/
+
+# macOS app: copied from app/src/main/assets/terminal by mac/scripts/sync-terminal-assets.sh
+mac/Sources/WmuxRemote/Resources/terminal/*
+!mac/Sources/WmuxRemote/Resources/terminal/.keep
+# macOS app: alternate icons copied from design/icons/out/mac by mac/scripts/sync-app-icons.sh
+mac/Sources/WmuxRemote/Resources/icons/*
+!mac/Sources/WmuxRemote/Resources/icons/.keep

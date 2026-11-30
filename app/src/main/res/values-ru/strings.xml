@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">wmux Remote</string>
+
+    <!-- common -->
+    <string name="back">Назад</string>
+    <string name="cancel">Отмена</string>
+    <string name="ok">OK</string>
+    <string name="more">Ещё</string>
+    <string name="refresh">Обновить</string>
+    <string name="retry">Повторить</string>
+    <string name="switch_computer">Сменить компьютер</string>
+
+    <!-- errors -->
+    <string name="err_revoked">Это устройство удалено на компьютере. Выполните сопряжение заново.</string>
+    <string name="err_unknown_device">Компьютер больше не распознаёт это устройство. Выполните сопряжение заново.</string>
+    <string name="err_read_only">На этом компьютере у устройства режим «только просмотр».</string>
+    <string name="err_http">HTTP %1$d: %2$s</string>
+    <string name="err_unknown_host">Компьютер не найден. Подключён ли Tailscale на этом планшете и верно ли указано имя?</string>
+    <string name="err_timeout">Компьютер не ответил вовремя.</string>
+    <string name="err_connect">Не удаётся подключиться. Запущен ли wmux web на компьютере и подключён ли Tailscale на обоих устройствах?</string>
+    <string name="err_tls">Не удалось установить защищённое соединение: %1$s</string>
+    <string name="err_network">Ошибка сети: %1$s</string>
+
+    <!-- computers -->
+    <string name="computers_title">Компьютеры</string>
+    <string name="computers_add">Добавить компьютер</string>
+    <string name="computers_manage">Управление компьютерами…</string>
+    <string name="computers_empty">Компьютеров пока нет. Выполните сопряжение с компьютером, на котором работает wmux, чтобы видеть здесь его панели.</string>
+    <string name="computer_needs_pairing">Нужно сопряжение</string>
+    <string name="computer_rename">Переименовать</string>
+    <string name="computer_repair">Повторить сопряжение</string>
+    <string name="computer_remove">Удалить</string>
+    <string name="computer_forget_host_key">Забыть ключ хоста SSH</string>
+    <string name="computer_forget_host_key_body">Делайте это, только если знаете, почему изменился ключ хоста %1$s (например, система была переустановлена). При следующем подключении нужно будет подтвердить новый отпечаток.</string>
+    <string name="computer_remove_title">Удалить %1$s?</string>
+    <string name="computer_remove_body">Токен устройства будет удалён с этого планшета. Для надёжности также отзовите это устройство в wmux на компьютере.</string>
+
+    <!-- pairing -->
+    <string name="pair_title">Добавить компьютер</string>
+    <string name="pair_title_repair">Повторить сопряжение</string>
+    <string name="pair_scan">Сканировать QR-код сопряжения</string>
+    <string name="pair_scan_prompt">Отсканируйте QR-код из «Pair a phone…» в wmux</string>
+    <string name="pair_scan_hint">На компьютере откройте wmux → «Remote» → «Pair a phone…» и отсканируйте QR-код. В нём содержатся адрес и одноразовый код.</string>
+    <string name="pair_or_manual">или введите вручную</string>
+    <string name="pair_url">Адрес компьютера</string>
+    <string name="pair_url_hint">например, https://my-mac.tail1234.ts.net (tailscale serve) или http://100.x.y.z:7681</string>
+    <string name="pair_code">Код сопряжения</string>
+    <string name="pair_code_hint">8 символов, которые показывает wmux (действует 10 минут, одноразовый)</string>
+    <string name="pair_name">Имя (необязательно)</string>
+    <string name="pair_name_hint">Как этот компьютер будет отображаться в приложении</string>
+    <string name="pair_button">Сопрячь</string>
+    <string name="pair_scan_no_code">В QR-коде нет кода сопряжения. Введите 8-символьный код.</string>
+    <string name="pair_scan_computer_link">Эта ссылка предназначена для сопряжения с другим компьютером, а не с телефоном или планшетом. Используйте «Pair a phone…».</string>
+    <string name="pair_scan_invalid">Этот QR-код не является кодом сопряжения wmux.</string>
+    <string name="pair_err_bad_url">Введите адрес компьютера, например https://my-mac.tail1234.ts.net</string>
+    <string name="pair_err_bad_code">Код состоит из 8 символов: буквы A–Z и цифры 2–9 (без 0, O, 1, I).</string>
+    <string name="pair_err_invalid">Неверный код.</string>
+    <plurals name="pair_err_invalid_left">
+        <item quantity="one">Неверный код. Осталась %1$d попытка.</item>
+        <item quantity="few">Неверный код. Осталось %1$d попытки.</item>
+        <item quantity="many">Неверный код. Осталось %1$d попыток.</item>
+        <item quantity="other">Неверный код. Осталось попыток: %1$d.</item>
+    </plurals>
+    <string name="pair_err_expired">Срок действия кода истёк или код уже использован. wmux покажет новый — введите его.</string>
+    <string name="pair_err_too_many">Слишком много неверных попыток. Дождитесь, пока wmux покажет новый код (до 30 с), и повторите попытку.</string>
+    <string name="pair_err_insecure">Компьютер отказывается выполнять сопряжение по обычному HTTP через сеть. Запустите его командой `wmux web --tailscale` и выполните сопряжение через адрес https://….ts.net.</string>
+    <string name="pair_err_server">Компьютеру не удалось сохранить сопряжение. Код ещё действителен — повторите попытку.</string>
+    <string name="pair_err_not_wmux">По этому адресу нет службы сопряжения wmux. Проверьте адрес и порт.</string>
+    <string name="pair_security_note">Токен устройства хранится на этом планшете в зашифрованном виде. Его можно отозвать в любой момент в wmux на компьютере.</string>
+
+    <!-- help -->
+    <string name="help_title">Настройка компьютера</string>
+    <string name="help_step1">1. Установите Tailscale на компьютер и на этот планшет, войдите в один и тот же tailnet и включите MagicDNS и сертификаты HTTPS.</string>
+    <string name="help_step2">2. На компьютере запустите веб-сервер wmux:</string>
+    <string name="help_step2_note">--tailscale раздаёт его по HTTPS по адресу https://&lt;computer&gt;.&lt;tailnet&gt;.ts.net. --allow-input позволяет вводить текст в панели с этого планшета (без него — только просмотр).</string>
+    <string name="help_step3">3. В wmux откройте «Remote» → «Pair a phone…», задайте имя и покажите QR-код или 8-символьный код.</string>
+    <string name="help_step4">4. Здесь нажмите «Добавить компьютер» и отсканируйте QR-код (или введите адрес и код).</string>
+
+    <!-- liveness -->
+    <string name="live_busy">работает</string>
+    <string name="live_tool">инструмент</string>
+    <string name="live_tool_named">выполняет %1$s</string>
+    <string name="live_awaiting_permission">ждёт разрешения</string>
+    <string name="live_awaiting_input">ждёт вас</string>
+    <string name="live_idle">простаивает</string>
+
+    <!-- fleet -->
+    <string name="fleet_needs_attention">Требуют внимания: %1$d</string>
+    <string name="fleet_no_workspace">Без рабочего пространства</string>
+    <string name="fleet_new_pane">Новая панель</string>
+    <string name="fleet_new_pane_here">Новая панель в этом рабочем пространстве</string>
+    <string name="fleet_empty">На этом компьютере нет запущенных панелей.</string>
+    <string name="fleet_recovering">восстановление</string>
+    <string name="fleet_pending">Ожидают: %1$d</string>
+    <string name="fleet_read_only">Только просмотр: на этом компьютере wmux web запущен без --allow-input, поэтому вы можете наблюдать, но не вводить текст, создавать или закрывать панели.</string>
+
+    <!-- phases -->
+    <string name="phase_needs_pairing">Сопряжение с этим компьютером ещё не выполнено.</string>
+    <string name="phase_unauthorized_hint">Повторите сопряжение с новым кодом из «Pair a phone…» на компьютере.</string>
+    <string name="phase_update_required">Обновите приложение</string>
+    <string name="phase_update_required_detail">wmux на этом компьютере больше не поддерживает протокол этого приложения (приложение: v%1$d, компьютеру нужна минимум v%2$d; wmux %3$s). Установите более новую версию приложения.</string>
+    <string name="phase_unreachable">%1$s недоступен</string>
+    <string name="phase_unreachable_hint">Автоматический повтор. Убедитесь, что Tailscale подключён на этом планшете и на компьютере запущен `wmux web --tailscale`.</string>
+
+    <!-- approvals -->
+    <string name="approval_generic">Подтверждение</string>
+    <string name="approval_confirm_title">Разрешить критическое действие?</string>
+    <string name="approval_show_screen">Показать экран</string>
+    <string name="approval_hide_screen">Скрыть экран</string>
+    <string name="approval_critical">критично</string>
+    <string name="approval_open_pane">Открыть</string>
+    <string name="approval_approve">Разрешить</string>
+    <string name="approval_deny">Отклонить</string>
+    <string name="approval_dismiss">Отмена (Esc)</string>
+    <string name="approval_decline">Отказаться (Esc)</string>
+    <string name="approval_submit">Отправить</string>
+    <string name="approval_other">Другой ответ</string>
+    <string name="approval_feedback">Комментарий (необязательно)</string>
+    <string name="approval_sending">Отправка…</string>
+    <string name="approval_waiting">Ожидание агента…</string>
+    <string name="approval_step">Ответ %1$d / %2$d…</string>
+    <string name="approval_answer_at_computer">Отсюда на это ответить нельзя — ответьте на компьютере или откройте панель.</string>
+    <string name="approval_err_already_resolved">Ответ уже дан.</string>
+    <string name="approval_err_prompt_changed">Запрос на экране изменился. Проверьте его и ответьте снова.</string>
+    <string name="approval_err_unverified">wmux не может удалённо проверить этот диалог; ответьте на компьютере.</string>
+    <string name="approval_err_uncertain">Неизвестно, был ли доставлен ответ. Проверьте панель, прежде чем повторять.</string>
+    <string name="approval_err_agent_unavailable">Не удалось связаться с агентом. Повторите попытку.</string>
+    <string name="approval_err_gone">Этого запроса больше нет.</string>
+    <string name="approval_err_already_resolved_by">Уже ответил(а) %1$s.</string>
+    <string name="approval_err_unauthorized">Нет доступа. Повторите сопряжение этого устройства.</string>
+    <string name="approval_err_read_only">У этого устройства режим «только просмотр»; ответьте на компьютере.</string>
+    <string name="approval_err_prompt_gone">Запрос исчез.</string>
+    <string name="approval_err_in_progress">Ответ уже отправляется.</string>
+    <string name="approval_err_partial">Ответ прервался на полпути; завершите его на компьютере.</string>
+    <string name="approval_err_too_soon">Слишком рано. Повторите через мгновение.</string>
+    <string name="approval_err_invalid_choice">Этот вариант больше недоступен.</string>
+    <string name="approval_err_text_too_long">Текст слишком длинный для панели.</string>
+    <string name="approval_err_text_placeholder">Текст похож на заполнитель; сформулируйте иначе.</string>
+    <string name="approval_err_text_unsafe">Текст содержит символы, которые невозможно ввести.</string>
+    <string name="approval_err_needs_v2">Для ответа на этот вопрос нужно больше одной клавиши; ответьте на компьютере или отмените его.</string>
+    <string name="approval_err_screen_unreadable">Сейчас не удаётся прочитать панель; ответьте на компьютере.</string>
+    <string name="approval_err_unsupported_agent">wmux не может удалённо отвечать этому агенту. Откройте панель на компьютере.</string>
+    <string name="approval_err_request_failed">Ошибка запроса.</string>
+
+    <!-- pane -->
+    <string name="pane_select">Выберите панель слева</string>
+    <string name="pane_connecting">Подключение…</string>
+    <string name="pane_reconnecting">Переподключение…</string>
+    <string name="pane_ended">Работа панели завершена.</string>
+    <string name="pane_ended_short">завершена</string>
+    <string name="pane_gone">Этой панели больше нет.</string>
+    <string name="pane_read_only">Только просмотр. Чтобы вводить текст, перезапустите wmux на компьютере командой `wmux web --allow-input`.</string>
+    <string name="pane_history_omitted">Пропущено %1$s более ранней истории</string>
+    <string name="pane_desk_size">как на ПК</string>
+    <string name="pane_approvals_waiting">Агент ждёт вашего ответа (%1$d)</string>
+    <string name="pane_font_smaller">Мельче</string>
+    <string name="pane_font_larger">Крупнее</string>
+    <string name="pane_close">Закрыть панель</string>
+    <string name="pane_close_title">Закрыть %1$s?</string>
+    <string name="pane_close_body">Это завершит оболочку панели и всё, что в ней запущено, на компьютере.</string>
+    <string name="pane_close_failed">Не удалось закрыть панель: %1$s</string>
+    <string name="pane_create_failed">Не удалось создать панель: %1$s</string>
+
+    <!-- ssh -->
+    <string name="pair_tab_url">Tailscale / URL</string>
+    <string name="pair_tab_ssh">SSH (IP)</string>
+    <string name="ssh_intro">Подключение по IP через SSH. Приложение входит в систему, запускает `wmux web pair` на компьютере и держит зашифрованный SSH-туннель к wmux web — Tailscale и HTTPS не нужны.</string>
+    <string name="ssh_host">Хост / IP</string>
+    <string name="ssh_port">Порт</string>
+    <string name="ssh_username">Имя пользователя</string>
+    <string name="ssh_auth_password">Пароль</string>
+    <string name="ssh_auth_key">Ключ SSH</string>
+    <string name="ssh_password">Пароль SSH</string>
+    <string name="ssh_password_hint">Хранится на этом планшете в зашифрованном виде, нужен для повторного открытия туннеля</string>
+    <string name="ssh_no_keys">Ключей пока нет — создайте или импортируйте ключ</string>
+    <string name="ssh_manage_keys">Управление ключами…</string>
+    <string name="ssh_key_hint">Открытая часть этого ключа должна быть в ~/.ssh/authorized_keys на компьютере.</string>
+    <string name="ssh_device_name">Имя устройства на компьютере</string>
+    <string name="ssh_device_name_hint">Как этот планшет будет отображаться в списке устройств wmux</string>
+    <string name="ssh_remote_port">Порт wmux web (необязательно)</string>
+    <string name="ssh_remote_port_hint">Оставьте пустым для автоопределения</string>
+    <string name="ssh_pair_button">Подключить и сопрячь</string>
+    <string name="ssh_pairing">Подключение по SSH…</string>
+    <string name="ssh_requirements">На компьютере нужен SSH-сервер (macOS: Системные настройки → Основные → Общий доступ → Удаленный вход; Linux: sshd; Windows: OpenSSH Server) и запущенный `wmux web` (например, `wmux web --allow-input`).</string>
+    <string name="ssh_err_need_host">Введите имя хоста или IP-адрес компьютера.</string>
+    <string name="ssh_err_bad_port">Порт — это число от 1 до 65535.</string>
+    <string name="ssh_err_need_user">Введите имя пользователя SSH.</string>
+    <string name="ssh_err_need_key">Выберите ключ SSH или создайте его в разделе «Управление ключами».</string>
+    <string name="ssh_err_need_password">Введите пароль SSH.</string>
+    <string name="ssh_err_auth">Не удалось войти по SSH: неверное имя пользователя, пароль или ключ (есть ли открытый ключ в ~/.ssh/authorized_keys?).</string>
+    <string name="ssh_err_host_key_mismatch">ВНИМАНИЕ: ключ хоста SSH на компьютере изменился. Это может означать, что кто-то перехватывает соединение. Если компьютер был переустановлен, используйте «Забыть ключ хоста SSH» в списке компьютеров.</string>
+    <string name="ssh_err_host_key_unknown">Ключ хоста SSH этого компьютера ещё не подтверждён.</string>
+    <string name="ssh_err_wmux_not_found">wmux не найден на компьютере (нет в PATH для входа по SSH). Установите wmux или убедитесь, что профиль оболочки добавляет его в PATH.</string>
+    <string name="ssh_err_web_not_running">wmux web не запущен на компьютере. Запустите его там командой `wmux web --allow-input` и повторите попытку.</string>
+    <string name="ssh_err_pair_busy">Компьютер уже показывает код сопряжения (выполняется другое сопряжение). Завершите или отмените его и повторите попытку.</string>
+    <string name="ssh_err_pair_unsupported">Версия wmux на компьютере слишком старая для сопряжения по SSH (`wmux web pair`). Обновите wmux или выполните сопряжение по QR-коду.</string>
+    <string name="ssh_err_insecure">wmux отказался выполнять сопряжение через это соединение (небезопасный транспорт). Обновите wmux на компьютере.</string>
+    <string name="ssh_err_command_failed">Команда сопряжения на компьютере завершилась с ошибкой: %1$s</string>
+    <string name="ssh_err_forwarding_refused">SSH-сервер отклонил проброс порта к wmux web (sshd `AllowTcpForwarding no`?), либо wmux web недоступен на компьютере.</string>
+    <string name="ssh_err_connect">Не удаётся связаться с компьютером по SSH: %1$s</string>
+    <string name="ssh_hostkey_title">Доверять этому компьютеру?</string>
+    <string name="ssh_hostkey_body">Первое SSH-подключение к %1$s. Отпечаток его ключа хоста:</string>
+    <string name="ssh_hostkey_verify">Для проверки выполните `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` на компьютере и сравните.</string>
+    <string name="ssh_hostkey_trust">Доверять и подключить</string>
+    <string name="ssh_tunnel_idle">SSH</string>
+    <string name="ssh_tunnel_connecting">SSH: подключение</string>
+    <string name="ssh_tunnel_open">SSH</string>
+    <string name="ssh_tunnel_reconnecting">SSH: повтор (%1$d)</string>
+    <string name="ssh_tunnel_failed">SSH: ошибка</string>
+    <string name="phase_unreachable_hint_ssh">Автоматический повтор. Убедитесь, что компьютер включён, его SSH-сервер доступен с этого планшета и на нём запущен `wmux web`.</string>
+    <string name="keys_title">Ключи SSH</string>
+    <string name="keys_generate">Создать ключ ed25519</string>
+    <string name="keys_import">Импортировать ключ</string>
+    <string name="keys_label">Метка</string>
+    <string name="keys_private_text">Закрытый ключ (OpenSSH / PEM)</string>
+    <string name="keys_passphrase">Парольная фраза (если есть)</string>
+    <string name="keys_copy_public">Копировать открытый ключ</string>
+    <string name="keys_copy_command">Копировать команду</string>
+    <string name="keys_delete">Удалить</string>
+    <string name="keys_delete_title">Удалить ключ %1$s?</string>
+    <string name="keys_delete_body">Компьютеры, использующие этот ключ, не смогут подключаться, пока вы не выберете другой ключ.</string>
+    <string name="keys_howto">Закрытые ключи никогда не покидают этот планшет. Добавьте открытый ключ в ~/.ssh/authorized_keys на каждом компьютере (выполните на компьютере команду ниже).</string>
+    <string name="keys_append_hint">Выполните на компьютере:</string>
+    <string name="copied">Скопировано</string>
+
+    <!-- terminal selection / extra keys -->
+    <string name="term_copy">Копировать</string>
+    <string name="term_select_all">Выбрать всё</string>
+    <string name="term_paste">Вставить</string>
+
+    <!-- input -->
+    <string name="input_disabled_short">Ввод отключён: на компьютере должен быть запущен `wmux web --allow-input`.</string>
+    <string name="input_prompt_active">Агент показывает диалог разрешения — ответьте в карточке выше (или нажмите Esc, чтобы закрыть его).</string>
+    <string name="input_folder_trust">Агент спрашивает, доверять ли этой папке; сначала ответьте на экране.</string>
+    <string name="input_not_sent">Нажатия клавиш не доставлены (проблема с соединением).</string>
+    <string name="input_failed">Ошибка ввода: %1$s</string>
+    <string name="pane_show_list">Показать список панелей</string>
+    <string name="pane_hide_list">Скрыть список панелей</string>
+    <string name="pane_rename">Переименовать</string>
+    <string name="pane_rename_title">Переименовать панель</string>
+    <string name="pane_rename_hint">Только на этом устройстве. Очистите поле, чтобы вернуть исходное имя.</string>
+    <string name="pane_rename_original">Исходное имя: %1$s</string>
+    <string name="pane_rename_clear">Очистить</string>
+    <string name="pane_rename_save">Сохранить</string>
+    <string name="pane_rename_claude">Также переименовать сеанс Claude (отправляет /rename)</string>
+    <string name="pane_rename_failed">Не удалось переименовать сеанс Claude: %1$s</string>
+    <string name="fleet_group_move_up">Вверх</string>
+    <string name="fleet_group_move_down">Вниз</string>
+    <string name="pane_fit_width">По ширине</string>
+    <string name="fleet_pinned">Закреплённые</string>
+    <string name="fleet_reset_order">Порядок как на компьютере</string>
+    <string name="fleet_group_rename">Переименовать проект</string>
+    <string name="group_rename_title">Переименовать проект</string>
+    <!-- settings -->
+    <string name="done">Готово</string>
+    <string name="settings">Настройки</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Палитра терминала</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="settings_theme_hint">Остальная часть приложения следует палитре терминала.</string>
+    <string name="settings_bg_approvals">Уведомления о подтверждениях в фоне</string>
+    <string name="settings_bg_approvals_hint">Пока wmux Remote работает в фоне, приложение остаётся подключённым ко всем сопряжённым компьютерам и уведомляет вас, когда агент ждёт подтверждения. Показывает тихое постоянное уведомление и расходует заряд батареи.</string>
+    <string name="settings_bg_approvals_denied">Уведомления запрещены. Чтобы использовать эту функцию, разрешите их для wmux Remote в настройках системы.</string>
+
+    <!-- background approvals -->
+    <string name="notif_channel_service">Фоновое подключение</string>
+    <string name="notif_channel_service_desc">Тихое уведомление, которое показывается, пока wmux Remote отслеживает запросы подтверждения в фоне.</string>
+    <string name="notif_channel_approvals">Подтверждения</string>
+    <string name="notif_channel_approvals_desc">Агент ждёт вашего подтверждения.</string>
+    <string name="notif_service_title">Отслеживание подтверждений</string>
+    <plurals name="notif_service_text">
+        <item quantity="one">Подключено к %1$d компьютеру</item>
+        <item quantity="few">Подключено к %1$d компьютерам</item>
+        <item quantity="many">Подключено к %1$d компьютерам</item>
+        <item quantity="other">Подключено к %1$d компьютера</item>
+    </plurals>
+    <string name="notif_approval_title">%1$s · %2$s</string>
+    <string name="notif_approve_failed">Не удалось ответить: %1$s</string>
+
+    <!-- turn view -->
+    <string name="view_terminal">Терминал</string>
+    <string name="view_chat">Чат</string>
+    <string name="chat_disabled_title">Просмотр диалога отключён на этом компьютере</string>
+    <string name="chat_disabled_body">Компьютер должен это разрешить: выполните там `wmux web --allow-transcript` или включите «Conversation access» во всплывающем окне «Remote» в wmux на компьютере.</string>
+    <string name="chat_unavailable">Для этой панели нет диалога.</string>
+    <string name="chat_unavailable_no_hook">На этой панели нет хуков агента. Выполните `wmux setup-hooks` на компьютере.</string>
+    <string name="chat_unavailable_pending">Диалог появится после того, как агент завершит первый ход.</string>
+    <string name="chat_unavailable_not_claude">Этот агент не публикует диалог. Используйте терминал.</string>
+    <string name="chat_load_failed">Не удалось загрузить диалог: %1$s</string>
+    <string name="chat_load_older">Загрузить более ранние сообщения</string>
+    <string name="chat_history_start">Начало диалога</string>
+    <string name="chat_you">Вы</string>
+    <string name="chat_agent">Агент</string>
+    <string name="chat_omitted">Содержимое пропущено (слишком большое)</string>
+    <string name="chat_tool_failed">ошибка</string>
+    <string name="chat_thinking">размышляет…</string>
+    <string name="chat_empty">Сообщений пока нет.</string>
+    <string name="chat_jump_newest">К новым</string>
+    <!-- easter egg: about, game, app icons -->
+    <string name="settings_about">О приложении</string>
+    <string name="settings_app_icon">Значок приложения</string>
+    <string name="about_title">О wmux Remote</string>
+    <string name="about_tagline">Удалённый клиент для wmux</string>
+    <string name="about_version">Версия %1$s (%2$d)</string>
+    <string name="about_licenses">Лицензии открытого ПО</string>
+    <string name="about_license_mit">Лицензия MIT</string>
+    <string name="about_license_ofl">SIL Open Font License 1.1</string>
+    <string name="about_license_dejavu">Лицензия Bitstream Vera (изменения DejaVu — общественное достояние)</string>
+    <string name="about_best_score">Лучшее покрытие: %1$s</string>
+    <string name="game_title">Накрой круг</string>
+    <string name="game_hint">Перетащите диск, бросьте его и накройте весь круг тремя дисками.</string>
+    <string name="game_coverage">Покрытие</string>
+    <string name="game_percent">%1$s %%</string>
+    <string name="game_close">Закрыть</string>
+    <string name="game_score">Результат</string>
+    <string name="game_best">Рекорд</string>
+    <string name="game_new_best">Новый рекорд!</string>
+    <string name="game_again">Ещё раз</string>
+    <string name="game_perfect">Идеально!</string>
+    <string name="game_unlocked">Значки приложения открыты!</string>
+    <string name="game_choose_icon">Выбрать значок</string>
+    <string name="icon_picker_title">Значок приложения</string>
+    <string name="icon_picker_hint">Лаунчеру может понадобиться несколько секунд, чтобы показать новый значок.</string>
+    <plurals name="about_taps_left">
+        <item quantity="one">Ещё %1$d нажатие…</item>
+        <item quantity="few">Ещё %1$d нажатия…</item>
+        <item quantity="many">Ещё %1$d нажатий…</item>
+        <item quantity="other">Ещё %1$d нажатия…</item>
+    </plurals>
+    <string name="icon_name_default">Стандартный</string>
+    <string name="icon_name_cute">Милый</string>
+    <string name="icon_name_cool">Крутой</string>
+    <string name="icon_name_gold">Золото</string>
+    <string name="icon_name_silver">Серебро</string>
+    <string name="icon_name_macaron">Макарон</string>
+    <string name="icon_name_minimal">Минимализм</string>
+    <string name="icon_name_sparkle">Блеск</string>
+    <string name="icon_name_neon">Неон</string>
+    <string name="icon_name_flower">Цветок</string>
+    <string name="icon_name_fruit">Фрукт</string>
+    <string name="icon_name_robot">Робот</string>
+    <string name="icon_name_otter">Выдра</string>
+    <string name="icon_name_wheat">Колос</string>
+    <string name="icon_name_pixel">Пиксель</string>
+    <string name="icon_name_galaxy">Галактика</string>
+    <string name="icon_name_ocean">Океан</string>
+    <!-- /easter egg -->
+</resources>

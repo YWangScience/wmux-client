@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- galaxy: deep-space nebula, a ringed planet and stars around a starlit prompt -->
+  <defs>
+    <radialGradient id="bg" cx="0.42" cy="0.45" r="0.8">
+      <stop offset="0" stop-color="#2A1760"/>
+      <stop offset="0.55" stop-color="#110A33"/>
+      <stop offset="1" stop-color="#04030E"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#FFD29A"/>
+      <stop offset="1" stop-color="#F0617A"/>
+    </radialGradient>
+    <filter id="neb" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="star" d="M0,-100 Q12,-12 100,0 Q12,12 0,100 Q-12,12 -100,0 Q-12,-12 0,-100 Z"/>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- nebula clouds -->
+  <g filter="url(#neb)">
+    <ellipse cx="330" cy="700" rx="300" ry="170" fill="#FF3FB4" opacity="0.5" transform="rotate(-30 330 700)"/>
+    <ellipse cx="700" cy="330" rx="280" ry="150" fill="#3FA9FF" opacity="0.45" transform="rotate(-30 700 330)"/>
+    <ellipse cx="520" cy="520" rx="220" ry="120" fill="#8E5BFF" opacity="0.45" transform="rotate(-30 520 520)"/>
+  </g>
+  <!-- star field -->
+  <g fill="#FFFFFF">
+    <circle cx="140" cy="170" r="6"/><circle cx="300" cy="120" r="4"/><circle cx="460" cy="210" r="7"/>
+    <circle cx="610" cy="140" r="5"/><circle cx="880" cy="140" r="6"/><circle cx="930" cy="420" r="5"/>
+    <circle cx="860" cy="560" r="8"/><circle cx="930" cy="760" r="5"/><circle cx="780" cy="880" r="6"/>
+    <circle cx="560" cy="900" r="5"/><circle cx="330" cy="930" r="6"/><circle cx="120" cy="840" r="5"/>
+    <circle cx="90" cy="560" r="6"/><circle cx="200" cy="420" r="8"/><circle cx="250" cy="290" r="5"/>
+    <circle cx="720" cy="740" r="7"/><circle cx="600" cy="790" r="4"/><circle cx="420" cy="780" r="5"/>
+  </g>
+  <use href="#star" transform="translate(236,262) scale(0.5)" fill="#FFFFFF" filter="url(#glow)"/>
+  <use href="#star" transform="translate(790,700) scale(0.36)" fill="#FFE9A8" filter="url(#glow)"/>
+  <!-- ringed planet -->
+  <g transform="translate(742,290) rotate(-22)">
+    <path d="M-150,0 A150,40 0 0 1 150,0" fill="none" stroke="#FFE3B3" stroke-width="16" opacity="0.9"/>
+    <circle r="88" fill="url(#planet)"/>
+    <path d="M-150,0 A150,40 0 0 0 150,0" fill="none" stroke="#FFE3B3" stroke-width="16"/>
+  </g>
+  <!-- prompt -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M318,404 L446,524 L318,644"/>
+    <path d="M516,644 L670,644"/>
+  </g>
+</svg>

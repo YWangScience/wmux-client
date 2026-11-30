@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- default: the current wmux Remote icon (mac/scripts/make-icon.swift) as a full-bleed square -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#29292F"/>
+      <stop offset="1" stop-color="#121217"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- window dots -->
+  <circle cx="212" cy="228" r="22" fill="#E85C54"/>
+  <circle cx="282" cy="228" r="22" fill="#E8A33D"/>
+  <circle cx="352" cy="228" r="22" fill="#73BF73"/>
+  <!-- prompt -->
+  <path d="M260,384 L430,524 L260,664" fill="none" stroke="#E8A33D" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="490" y="630" width="260" height="64" rx="32" fill="#E8A33D"/>
+  <!-- remote signal arcs -->
+  <g fill="none" stroke="#6E9CC4" stroke-linecap="round">
+    <path d="M768.9,451.8 A70,70 0 0 0 712.2,395.1" stroke-width="34"/>
+    <path d="M828.0,441.4 A130,130 0 0 0 722.6,336.0" stroke-width="30"/>
+  </g>
+  <circle cx="700" cy="464" r="17" fill="#6E9CC4"/>
+</svg>

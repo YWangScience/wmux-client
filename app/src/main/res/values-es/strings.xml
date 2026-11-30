@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">wmux Remote</string>
+
+    <!-- common -->
+    <string name="back">Atrás</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">Aceptar</string>
+    <string name="more">Más</string>
+    <string name="refresh">Actualizar</string>
+    <string name="retry">Reintentar</string>
+    <string name="switch_computer">Cambiar de computadora</string>
+
+    <!-- errors -->
+    <string name="err_revoked">Este dispositivo se eliminó en la computadora. Vincúlalo de nuevo.</string>
+    <string name="err_unknown_device">La computadora ya no reconoce este dispositivo. Vincúlalo de nuevo.</string>
+    <string name="err_read_only">Este dispositivo es de solo lectura en esa computadora.</string>
+    <string name="err_http">HTTP %1$d: %2$s</string>
+    <string name="err_unknown_host">No se encuentra esa computadora. ¿Está Tailscale conectado en esta tableta y es correcto el nombre?</string>
+    <string name="err_timeout">La computadora no respondió a tiempo.</string>
+    <string name="err_connect">No se puede conectar. ¿Se está ejecutando wmux web en la computadora y está Tailscale conectado en ambos dispositivos?</string>
+    <string name="err_tls">Falló la conexión segura: %1$s</string>
+    <string name="err_network">Error de red: %1$s</string>
+
+    <!-- computers -->
+    <string name="computers_title">Computadoras</string>
+    <string name="computers_add">Añadir computadora</string>
+    <string name="computers_manage">Administrar computadoras…</string>
+    <string name="computers_empty">Aún no hay computadoras. Vincula una que ejecute wmux para ver aquí sus paneles.</string>
+    <string name="computer_needs_pairing">Requiere vinculación</string>
+    <string name="computer_rename">Renombrar</string>
+    <string name="computer_repair">Vincular de nuevo</string>
+    <string name="computer_remove">Eliminar</string>
+    <string name="computer_forget_host_key">Olvidar clave de host SSH</string>
+    <string name="computer_forget_host_key_body">Hazlo solo si sabes por qué cambió la clave de host de %1$s (p. ej., se reinstaló el sistema). En la próxima conexión se te pedirá confirmar la nueva huella digital.</string>
+    <string name="computer_remove_title">¿Eliminar %1$s?</string>
+    <string name="computer_remove_body">El token del dispositivo se borra de esta tableta. Por seguridad, revoca también este dispositivo en wmux en la computadora.</string>
+
+    <!-- pairing -->
+    <string name="pair_title">Añadir computadora</string>
+    <string name="pair_title_repair">Vincular de nuevo</string>
+    <string name="pair_scan">Escanear código QR de vinculación</string>
+    <string name="pair_scan_prompt">Escanea el código QR de \"Pair a phone…\" en wmux</string>
+    <string name="pair_scan_hint">En la computadora, abre wmux → \"Remote\" → \"Pair a phone…\" y escanea el código QR. Contiene la dirección y un código de un solo uso.</string>
+    <string name="pair_or_manual">o introdúcelo manualmente</string>
+    <string name="pair_url">Dirección de la computadora</string>
+    <string name="pair_url_hint">p. ej., https://my-mac.tail1234.ts.net (tailscale serve) o http://100.x.y.z:7681</string>
+    <string name="pair_code">Código de vinculación</string>
+    <string name="pair_code_hint">8 caracteres que muestra wmux (válido 10 minutos, un solo uso)</string>
+    <string name="pair_name">Nombre (opcional)</string>
+    <string name="pair_name_hint">Cómo se muestra esta computadora en la app</string>
+    <string name="pair_button">Vincular</string>
+    <string name="pair_scan_no_code">El código QR no contiene un código de vinculación. Introduce el código de 8 caracteres.</string>
+    <string name="pair_scan_computer_link">Este enlace es para vincular otra computadora, no un teléfono ni una tableta. Usa \"Pair a phone…\" en su lugar.</string>
+    <string name="pair_scan_invalid">Ese código QR no es un código de vinculación de wmux.</string>
+    <string name="pair_err_bad_url">Introduce la dirección de la computadora, p. ej., https://my-mac.tail1234.ts.net</string>
+    <string name="pair_err_bad_code">El código tiene 8 caracteres: letras A–Z y dígitos 2–9 (sin 0, O, 1, I).</string>
+    <string name="pair_err_invalid">Código incorrecto.</string>
+    <plurals name="pair_err_invalid_left">
+        <item quantity="one">Código incorrecto. Queda %1$d intento.</item>
+        <item quantity="many">Código incorrecto. Quedan %1$d intentos.</item>
+        <item quantity="other">Código incorrecto. Quedan %1$d intentos.</item>
+    </plurals>
+    <string name="pair_err_expired">El código caducó o ya se usó. wmux muestra uno nuevo: introdúcelo.</string>
+    <string name="pair_err_too_many">Demasiados intentos fallidos. Espera a que wmux muestre un código nuevo (hasta 30 s) y vuelve a intentarlo.</string>
+    <string name="pair_err_insecure">La computadora rechaza vincularse por HTTP sin cifrar en la red. Iníciala con `wmux web --tailscale` y vincúlala mediante su dirección https://….ts.net.</string>
+    <string name="pair_err_server">La computadora no pudo guardar la vinculación. El código sigue siendo válido: vuelve a intentarlo.</string>
+    <string name="pair_err_not_wmux">No hay ningún servicio de vinculación de wmux en esa dirección. Comprueba la dirección y el puerto.</string>
+    <string name="pair_security_note">El token del dispositivo se guarda cifrado en esta tableta. Puedes revocarlo en cualquier momento desde wmux en la computadora.</string>
+
+    <!-- help -->
+    <string name="help_title">Configurar una computadora</string>
+    <string name="help_step1">1. Instala Tailscale en la computadora y en esta tableta, inicia sesión en la misma tailnet y activa MagicDNS + certificados HTTPS.</string>
+    <string name="help_step2">2. En la computadora, inicia el servidor wmux web:</string>
+    <string name="help_step2_note">--tailscale lo sirve por HTTPS en https://&lt;computadora&gt;.&lt;tailnet&gt;.ts.net. --allow-input permite que esta tableta escriba en los paneles (sin él, solo lectura).</string>
+    <string name="help_step3">3. En wmux, abre \"Remote\" → \"Pair a phone…\", elige un nombre y muestra el código QR o el código de 8 caracteres.</string>
+    <string name="help_step4">4. Aquí, toca Añadir computadora y escanea el código QR (o escribe la dirección y el código).</string>
+
+    <!-- liveness -->
+    <string name="live_busy">trabajando</string>
+    <string name="live_tool">usando herramienta</string>
+    <string name="live_tool_named">ejecutando %1$s</string>
+    <string name="live_awaiting_permission">pide permiso</string>
+    <string name="live_awaiting_input">te espera</string>
+    <string name="live_idle">inactivo</string>
+
+    <!-- fleet -->
+    <string name="fleet_needs_attention">Requiere atención (%1$d)</string>
+    <string name="fleet_no_workspace">Sin espacio de trabajo</string>
+    <string name="fleet_new_pane">Nuevo panel</string>
+    <string name="fleet_new_pane_here">Nuevo panel en este espacio de trabajo</string>
+    <string name="fleet_empty">No hay paneles en ejecución en esta computadora.</string>
+    <string name="fleet_recovering">recuperando</string>
+    <string name="fleet_pending">%1$d en espera</string>
+    <string name="fleet_read_only">Solo lectura: esta computadora ejecuta wmux web sin --allow-input, así que puedes ver, pero no escribir, crear ni cerrar paneles.</string>
+
+    <!-- phases -->
+    <string name="phase_needs_pairing">Esta computadora aún no está vinculada.</string>
+    <string name="phase_unauthorized_hint">Vuelve a vincular con un código nuevo de \"Pair a phone…\" en la computadora.</string>
+    <string name="phase_update_required">Actualiza esta app</string>
+    <string name="phase_update_required_detail">El wmux de esta computadora ya no admite el protocolo de esta app (la app usa v%1$d, la computadora requiere al menos v%2$d; wmux %3$s). Instala una versión más reciente de la app.</string>
+    <string name="phase_unreachable">No se puede acceder a %1$s</string>
+    <string name="phase_unreachable_hint">Reintentando automáticamente. Comprueba que Tailscale esté conectado en esta tableta y que `wmux web --tailscale` se esté ejecutando en la computadora.</string>
+
+    <!-- approvals -->
+    <string name="approval_generic">Aprobación</string>
+    <string name="approval_confirm_title">¿Aprobar una acción crítica?</string>
+    <string name="approval_show_screen">Mostrar pantalla</string>
+    <string name="approval_hide_screen">Ocultar pantalla</string>
+    <string name="approval_critical">crítica</string>
+    <string name="approval_open_pane">Abrir</string>
+    <string name="approval_approve">Aprobar</string>
+    <string name="approval_deny">Denegar</string>
+    <string name="approval_dismiss">Cancelar (Esc)</string>
+    <string name="approval_decline">Rechazar (Esc)</string>
+    <string name="approval_submit">Enviar</string>
+    <string name="approval_other">Otra respuesta</string>
+    <string name="approval_feedback">Comentarios (opcional)</string>
+    <string name="approval_sending">Enviando…</string>
+    <string name="approval_waiting">Esperando al agente…</string>
+    <string name="approval_step">Respondiendo %1$d / %2$d…</string>
+    <string name="approval_answer_at_computer">Esto no se puede responder desde aquí: respóndelo en la computadora o abre el panel.</string>
+    <string name="approval_err_already_resolved">Ya se respondió.</string>
+    <string name="approval_err_prompt_changed">La solicitud cambió en pantalla. Revísala y vuelve a responder.</string>
+    <string name="approval_err_unverified">wmux no puede verificar este diálogo de forma remota; respóndelo en la computadora.</string>
+    <string name="approval_err_uncertain">No se sabe si la respuesta llegó. Revisa el panel antes de reintentar.</string>
+    <string name="approval_err_agent_unavailable">No se pudo contactar con el agente. Vuelve a intentarlo.</string>
+    <string name="approval_err_gone">Esta solicitud ya no existe.</string>
+    <string name="approval_err_already_resolved_by">%1$s ya la respondió.</string>
+    <string name="approval_err_unauthorized">No autorizado. Vuelve a vincular este dispositivo.</string>
+    <string name="approval_err_read_only">Este dispositivo es de solo lectura; responde en la computadora.</string>
+    <string name="approval_err_prompt_gone">La solicitud ya no está.</string>
+    <string name="approval_err_in_progress">Ya hay una respuesta en curso.</string>
+    <string name="approval_err_partial">La respuesta se detuvo a medias; termínala en la computadora.</string>
+    <string name="approval_err_too_soon">Demasiado pronto. Vuelve a intentarlo en un momento.</string>
+    <string name="approval_err_invalid_choice">Esa opción ya no es válida.</string>
+    <string name="approval_err_text_too_long">El texto es demasiado largo para el panel.</string>
+    <string name="approval_err_text_placeholder">El texto parece el marcador de posición; reformúlalo.</string>
+    <string name="approval_err_text_unsafe">El texto contiene caracteres que no se pueden escribir.</string>
+    <string name="approval_err_needs_v2">Esta pregunta requiere más de una tecla; respóndela en la computadora o cancélala.</string>
+    <string name="approval_err_screen_unreadable">Ahora mismo no se puede leer el panel; responde en la computadora.</string>
+    <string name="approval_err_unsupported_agent">wmux no puede responder a este agente de forma remota. Abre el panel en la computadora.</string>
+    <string name="approval_err_request_failed">Falló la solicitud.</string>
+
+    <!-- pane -->
+    <string name="pane_select">Selecciona un panel a la izquierda</string>
+    <string name="pane_connecting">Conectando…</string>
+    <string name="pane_reconnecting">Reconectando…</string>
+    <string name="pane_ended">Este panel ha terminado.</string>
+    <string name="pane_ended_short">terminado</string>
+    <string name="pane_gone">Este panel ya no existe.</string>
+    <string name="pane_read_only">Solo lectura. Para escribir aquí, reinicia wmux en la computadora con `wmux web --allow-input`.</string>
+    <string name="pane_history_omitted">Se omitieron %1$s del historial anterior</string>
+    <string name="pane_desk_size">tamaño del equipo</string>
+    <string name="pane_approvals_waiting">El agente te está esperando (%1$d)</string>
+    <string name="pane_font_smaller">Texto más pequeño</string>
+    <string name="pane_font_larger">Texto más grande</string>
+    <string name="pane_close">Cerrar panel</string>
+    <string name="pane_close_title">¿Cerrar %1$s?</string>
+    <string name="pane_close_body">Esto termina el shell del panel y todo lo que se esté ejecutando en él, en la computadora.</string>
+    <string name="pane_close_failed">No se pudo cerrar el panel: %1$s</string>
+    <string name="pane_create_failed">No se pudo crear un panel: %1$s</string>
+
+    <!-- ssh -->
+    <string name="pair_tab_url">Tailscale / URL</string>
+    <string name="pair_tab_ssh">SSH (IP)</string>
+    <string name="ssh_intro">Conéctate por IP mediante SSH. La app inicia sesión, ejecuta `wmux web pair` en la computadora y mantiene un túnel SSH cifrado hacia wmux web; no hace falta Tailscale ni HTTPS.</string>
+    <string name="ssh_host">Host / IP</string>
+    <string name="ssh_port">Puerto</string>
+    <string name="ssh_username">Usuario</string>
+    <string name="ssh_auth_password">Contraseña</string>
+    <string name="ssh_auth_key">Clave SSH</string>
+    <string name="ssh_password">Contraseña SSH</string>
+    <string name="ssh_password_hint">Se guarda cifrada en esta tableta y se usa para reabrir el túnel</string>
+    <string name="ssh_no_keys">Aún no hay claves: crea o importa una</string>
+    <string name="ssh_manage_keys">Administrar claves…</string>
+    <string name="ssh_key_hint">La computadora debe tener la parte pública de esta clave en ~/.ssh/authorized_keys.</string>
+    <string name="ssh_device_name">Nombre del dispositivo en la computadora</string>
+    <string name="ssh_device_name_hint">Cómo aparece esta tableta en la lista de dispositivos de wmux</string>
+    <string name="ssh_remote_port">Puerto de wmux web (opcional)</string>
+    <string name="ssh_remote_port_hint">Déjalo vacío para detectarlo automáticamente</string>
+    <string name="ssh_pair_button">Conectar y vincular</string>
+    <string name="ssh_pairing">Conectando por SSH…</string>
+    <string name="ssh_requirements">La computadora necesita un servidor SSH (macOS: Ajustes del Sistema → General → Compartir → Sesión remota; Linux: sshd; Windows: OpenSSH Server) y `wmux web` en ejecución (p. ej., `wmux web --allow-input`).</string>
+    <string name="ssh_err_need_host">Introduce el nombre de host o la dirección IP de la computadora.</string>
+    <string name="ssh_err_bad_port">Los puertos son números entre 1 y 65535.</string>
+    <string name="ssh_err_need_user">Introduce el usuario SSH.</string>
+    <string name="ssh_err_need_key">Elige una clave SSH o crea una en Administrar claves.</string>
+    <string name="ssh_err_need_password">Introduce la contraseña SSH.</string>
+    <string name="ssh_err_auth">Falló el inicio de sesión SSH: usuario, contraseña o clave incorrectos (¿está la clave pública en ~/.ssh/authorized_keys?).</string>
+    <string name="ssh_err_host_key_mismatch">ADVERTENCIA: la clave de host SSH de la computadora cambió. Esto puede significar que alguien está interceptando la conexión. Si se reinstaló la computadora, usa \"Olvidar clave de host SSH\" en la lista de computadoras.</string>
+    <string name="ssh_err_host_key_unknown">La clave de host SSH de la computadora aún no se ha confirmado.</string>
+    <string name="ssh_err_wmux_not_found">No se encontró wmux en la computadora (no está en el PATH de los inicios de sesión SSH). Instala wmux o asegúrate de que tu perfil de shell lo añada al PATH.</string>
+    <string name="ssh_err_web_not_running">wmux web no se está ejecutando en la computadora. Inícialo allí con `wmux web --allow-input` y vuelve a intentarlo.</string>
+    <string name="ssh_err_pair_busy">La computadora ya muestra un código de vinculación (hay otra vinculación en curso). Termínala o cancélala y vuelve a intentarlo.</string>
+    <string name="ssh_err_pair_unsupported">El wmux de la computadora es demasiado antiguo para la vinculación por SSH (`wmux web pair`). Actualiza wmux o vincula con un código QR.</string>
+    <string name="ssh_err_insecure">wmux rechazó la vinculación por esta conexión (transporte no seguro). Actualiza wmux en la computadora.</string>
+    <string name="ssh_err_command_failed">El comando de vinculación falló en la computadora: %1$s</string>
+    <string name="ssh_err_forwarding_refused">El servidor SSH rechazó el reenvío de puerto hacia wmux web (¿sshd `AllowTcpForwarding no`?), o wmux web no es accesible en la computadora.</string>
+    <string name="ssh_err_connect">No se puede acceder a la computadora por SSH: %1$s</string>
+    <string name="ssh_hostkey_title">¿Confiar en esta computadora?</string>
+    <string name="ssh_hostkey_body">Primera conexión SSH a %1$s. La huella digital de su clave de host es:</string>
+    <string name="ssh_hostkey_verify">Para verificarla, ejecuta `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` en la computadora y compáralas.</string>
+    <string name="ssh_hostkey_trust">Confiar y conectar</string>
+    <string name="ssh_tunnel_idle">SSH</string>
+    <string name="ssh_tunnel_connecting">SSH conectando</string>
+    <string name="ssh_tunnel_open">SSH</string>
+    <string name="ssh_tunnel_reconnecting">SSH reconectando (%1$d)</string>
+    <string name="ssh_tunnel_failed">SSH falló</string>
+    <string name="phase_unreachable_hint_ssh">Reintentando automáticamente. Comprueba que la computadora esté encendida, que su servidor SSH sea accesible desde esta tableta y que `wmux web` se esté ejecutando allí.</string>
+    <string name="keys_title">Claves SSH</string>
+    <string name="keys_generate">Crear clave ed25519</string>
+    <string name="keys_import">Importar clave</string>
+    <string name="keys_label">Etiqueta</string>
+    <string name="keys_private_text">Clave privada (OpenSSH / PEM)</string>
+    <string name="keys_passphrase">Frase de contraseña (si tiene)</string>
+    <string name="keys_copy_public">Copiar clave pública</string>
+    <string name="keys_copy_command">Copiar comando</string>
+    <string name="keys_delete">Eliminar</string>
+    <string name="keys_delete_title">¿Eliminar la clave %1$s?</string>
+    <string name="keys_delete_body">Las computadoras que usan esta clave dejarán de conectarse hasta que elijas otra clave.</string>
+    <string name="keys_howto">Las claves privadas nunca salen de esta tableta. Añade la clave pública al archivo ~/.ssh/authorized_keys de cada computadora (ejecuta el comando de abajo en la computadora).</string>
+    <string name="keys_append_hint">En la computadora, ejecuta:</string>
+    <string name="copied">Copiado</string>
+
+    <!-- terminal selection / extra keys -->
+    <string name="term_copy">Copiar</string>
+    <string name="term_select_all">Seleccionar todo</string>
+    <string name="term_paste">Pegar</string>
+
+    <!-- input -->
+    <string name="input_disabled_short">La escritura está desactivada: la computadora debe ejecutar `wmux web --allow-input`.</string>
+    <string name="input_prompt_active">El agente muestra un diálogo de permisos: respóndelo en la tarjeta de arriba (o pulsa Esc para descartarlo).</string>
+    <string name="input_folder_trust">El agente pregunta si confiar en esta carpeta; respóndelo primero en pantalla.</string>
+    <string name="input_not_sent">No se entregaron las pulsaciones de teclas (problema de conexión).</string>
+    <string name="input_failed">Falló la entrada: %1$s</string>
+    <string name="pane_show_list">Mostrar lista de paneles</string>
+    <string name="pane_hide_list">Ocultar lista de paneles</string>
+    <string name="pane_rename">Renombrar</string>
+    <string name="pane_rename_title">Renombrar panel</string>
+    <string name="pane_rename_hint">Solo en este dispositivo. Déjalo vacío para restaurar el nombre original.</string>
+    <string name="pane_rename_original">Nombre original: %1$s</string>
+    <string name="pane_rename_clear">Borrar</string>
+    <string name="pane_rename_save">Guardar</string>
+    <string name="pane_rename_claude">Renombrar también la sesión de Claude (envía /rename)</string>
+    <string name="pane_rename_failed">No se pudo renombrar la sesión de Claude: %1$s</string>
+    <string name="fleet_group_move_up">Subir</string>
+    <string name="fleet_group_move_down">Bajar</string>
+    <string name="pane_fit_width">Ajustar ancho</string>
+    <string name="fleet_pinned">Fijados</string>
+    <string name="fleet_reset_order">Usar el orden de la computadora</string>
+    <string name="fleet_group_rename">Renombrar proyecto</string>
+    <string name="group_rename_title">Renombrar proyecto</string>
+    <!-- settings -->
+    <string name="done">Listo</string>
+    <string name="settings">Ajustes</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_theme">Paleta del terminal</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="settings_theme_hint">El resto de la app sigue la paleta del terminal.</string>
+    <string name="settings_bg_approvals">Notificaciones de aprobación en segundo plano</string>
+    <string name="settings_bg_approvals_hint">Mientras wmux Remote está en segundo plano, mantiene la conexión con todas las computadoras vinculadas y te avisa cuando un agente espera aprobación. Muestra una notificación silenciosa permanente y consume algo de batería.</string>
+    <string name="settings_bg_approvals_denied">Las notificaciones no están permitidas. Permítelas para wmux Remote en los ajustes del sistema para usar esta función.</string>
+
+    <!-- background approvals -->
+    <string name="notif_channel_service">Conexión en segundo plano</string>
+    <string name="notif_channel_service_desc">La notificación silenciosa que se muestra mientras wmux Remote vigila aprobaciones en segundo plano.</string>
+    <string name="notif_channel_approvals">Aprobaciones</string>
+    <string name="notif_channel_approvals_desc">Un agente espera tu aprobación.</string>
+    <string name="notif_service_title">Vigilando aprobaciones</string>
+    <plurals name="notif_service_text">
+        <item quantity="one">Conectado a %1$d computadora</item>
+        <item quantity="many">Conectado a %1$d computadoras</item>
+        <item quantity="other">Conectado a %1$d computadoras</item>
+    </plurals>
+    <string name="notif_approval_title">%1$s · %2$s</string>
+    <string name="notif_approve_failed">No se pudo responder: %1$s</string>
+
+    <!-- turn view -->
+    <string name="view_terminal">Terminal</string>
+    <string name="view_chat">Chat</string>
+    <string name="chat_disabled_title">La vista de conversación está desactivada en esta computadora</string>
+    <string name="chat_disabled_body">La computadora debe permitirlo: ejecuta `wmux web --allow-transcript` allí o activa \"Conversation access\" en el menú emergente \"Remote\" de wmux en el escritorio.</string>
+    <string name="chat_unavailable">No hay conversación que mostrar para este panel.</string>
+    <string name="chat_unavailable_no_hook">Este panel no tiene hooks de agente. Ejecuta `wmux setup-hooks` en la computadora.</string>
+    <string name="chat_unavailable_pending">La conversación aparecerá cuando el agente termine su primer turno.</string>
+    <string name="chat_unavailable_not_claude">Este agente no publica una conversación. Usa el terminal.</string>
+    <string name="chat_load_failed">No se pudo cargar la conversación: %1$s</string>
+    <string name="chat_load_older">Cargar mensajes anteriores</string>
+    <string name="chat_history_start">Inicio de la conversación</string>
+    <string name="chat_you">Tú</string>
+    <string name="chat_agent">Agente</string>
+    <string name="chat_omitted">Contenido omitido (demasiado grande)</string>
+    <string name="chat_tool_failed">falló</string>
+    <string name="chat_thinking">pensando…</string>
+    <string name="chat_empty">Aún no hay mensajes.</string>
+    <string name="chat_jump_newest">Más recientes</string>
+    <!-- easter egg: about, game, app icons -->
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_app_icon">Icono de la app</string>
+    <string name="about_title">Acerca de wmux Remote</string>
+    <string name="about_tagline">Un cliente remoto para wmux</string>
+    <string name="about_version">Versión %1$s (%2$d)</string>
+    <string name="about_licenses">Licencias de código abierto</string>
+    <string name="about_license_mit">Licencia MIT</string>
+    <string name="about_license_ofl">SIL Open Font License 1.1</string>
+    <string name="about_license_dejavu">Licencia Bitstream Vera (cambios de DejaVu: dominio público)</string>
+    <string name="about_best_score">Mejor cobertura: %1$s</string>
+    <string name="game_title">Cubre el círculo</string>
+    <string name="game_hint">Arrastra el disco, lánzalo y cubre todo el círculo con tres discos.</string>
+    <string name="game_coverage">Cobertura</string>
+    <string name="game_percent">%1$s %%</string>
+    <string name="game_close">Cerrar</string>
+    <string name="game_score">Puntuación</string>
+    <string name="game_best">Récord</string>
+    <string name="game_new_best">¡Nuevo récord!</string>
+    <string name="game_again">Otra vez</string>
+    <string name="game_perfect">¡Perfecto!</string>
+    <string name="game_unlocked">¡Iconos de la app desbloqueados!</string>
+    <string name="game_choose_icon">Elegir un icono</string>
+    <string name="icon_picker_title">Icono de la app</string>
+    <string name="icon_picker_hint">El launcher puede tardar unos segundos en mostrar el nuevo icono.</string>
+    <plurals name="about_taps_left">
+        <item quantity="one">%1$d toque más…</item>
+        <item quantity="many">%1$d toques más…</item>
+        <item quantity="other">%1$d toques más…</item>
+    </plurals>
+    <string name="icon_name_default">Predeterminado</string>
+    <string name="icon_name_cute">Tierno</string>
+    <string name="icon_name_cool">Cool</string>
+    <string name="icon_name_gold">Oro</string>
+    <string name="icon_name_silver">Plata</string>
+    <string name="icon_name_macaron">Macaron</string>
+    <string name="icon_name_minimal">Minimalista</string>
+    <string name="icon_name_sparkle">Destello</string>
+    <string name="icon_name_neon">Neón</string>
+    <string name="icon_name_flower">Flor</string>
+    <string name="icon_name_fruit">Fruta</string>
+    <string name="icon_name_robot">Robot</string>
+    <string name="icon_name_otter">Nutria</string>
+    <string name="icon_name_wheat">Trigo</string>
+    <string name="icon_name_pixel">Píxel</string>
+    <string name="icon_name_galaxy">Galaxia</string>
+    <string name="icon_name_ocean">Océano</string>
+    <!-- /easter egg -->
+</resources>

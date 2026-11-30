@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- ocean: the prompt riding above rolling waves under a warm sun -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A78D2"/>
+      <stop offset="1" stop-color="#0A2E66"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#062048" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="744" cy="290" r="78" fill="#FFD75E"/>
+  <circle cx="744" cy="290" r="110" fill="#FFD75E" opacity="0.25"/>
+  <!-- prompt -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" filter="url(#sh)">
+    <path d="M300,272 L420,382 L300,492"/>
+    <path d="M488,492 L640,492"/>
+  </g>
+  <!-- waves, back to front -->
+  <path d="M0,612 C86,560 170,560 256,612 C342,664 426,664 512,612 C598,560 682,560 768,612 C854,664 938,664 1024,612 L1024,1024 L0,1024 Z" fill="#2B8BE0"/>
+  <path d="M0,612 C86,560 170,560 256,612 C342,664 426,664 512,612 C598,560 682,560 768,612 C854,664 938,664 1024,612" fill="none" stroke="#BFE8FF" stroke-width="20" stroke-linecap="round"/>
+  <path d="M-128,724 C-42,672 42,672 128,724 C214,776 298,776 384,724 C470,672 554,672 640,724 C726,776 810,776 896,724 C982,672 1066,672 1152,724 L1152,1024 L-128,1024 Z" fill="#4FB0F2"/>
+  <path d="M-128,724 C-42,672 42,672 128,724 C214,776 298,776 384,724 C470,672 554,672 640,724 C726,776 810,776 896,724 C982,672 1066,672 1152,724" fill="none" stroke="#E6F7FF" stroke-width="20" stroke-linecap="round"/>
+  <path d="M0,836 C86,784 170,784 256,836 C342,888 426,888 512,836 C598,784 682,784 768,836 C854,888 938,888 1024,836 L1024,1024 L0,1024 Z" fill="#8FD3FF"/>
+  <path d="M0,836 C86,784 170,784 256,836 C342,888 426,888 512,836 C598,784 682,784 768,836 C854,888 938,888 1024,836" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- cute: a kawaii cat-eared tile whose face is the prompt  >_<  -->
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#FFD3E4"/>
+      <stop offset="1" stop-color="#FF8DB8"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#C2457A" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <!-- ears -->
+    <path d="M250,420 L262,206 Q266,176 292,190 L452,300 Z" fill="#FFF8FB" stroke="#FFF8FB" stroke-width="40" stroke-linejoin="round"/>
+    <path d="M774,420 L762,206 Q758,176 732,190 L572,300 Z" fill="#FFF8FB" stroke="#FFF8FB" stroke-width="40" stroke-linejoin="round"/>
+    <!-- head tile -->
+    <rect x="212" y="282" width="600" height="540" rx="170" fill="#FFF8FB"/>
+  </g>
+  <!-- inner ears -->
+  <path d="M296,330 L300,246 L376,300 Z" fill="#FFB3CE" stroke="#FFB3CE" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M728,330 L724,246 L648,300 Z" fill="#FFB3CE" stroke="#FFB3CE" stroke-width="26" stroke-linejoin="round"/>
+  <!-- blush -->
+  <ellipse cx="318" cy="636" rx="56" ry="34" fill="#FF9DC0"/>
+  <ellipse cx="706" cy="636" rx="56" ry="34" fill="#FF9DC0"/>
+  <!-- face:  >  _  <  -->
+  <g fill="none" stroke="#5A2E44" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M318,462 L418,522 L318,582"/>
+    <path d="M706,462 L606,522 L706,582"/>
+    <path d="M462,650 L562,650"/>
+  </g>
+  <!-- little heart -->
+  <path d="M820,196 C820,160 870,150 882,186 C894,150 944,160 944,196 C944,236 882,264 882,276 C882,264 820,236 820,196 Z" fill="#FFFFFF" opacity="0.9"/>
+</svg>
