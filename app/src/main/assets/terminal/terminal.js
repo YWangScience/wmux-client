@@ -193,6 +193,19 @@
    * Self-heal: the viewport row (ydisp) has been seen as NaN after the computer resized the pane
    * mid-stream, which renders nothing at all (black pane). Snap it back to the bottom.
    */
+  /**
+   * Repaint the whole screen. While the page is hidden (window behind others or on another Space,
+   * app launched in the background, screen locked) the renderer draws nothing; output written then
+   * is in the buffer but may never reach the screen, which leaves an empty (black) pane until
+   * something else forces a redraw. Called when the page becomes visible and on 'V' from the app.
+   */
+  function repaint() {
+    if (!term) return;
+    healViewport();
+    try { term.clearTextureAtlas(); } catch (e) { /* renderer gone */ }
+    try { term.refresh(0, term.rows - 1); } catch (e) { /* renderer gone */ }
+  }
+
   function healViewport() {
     try {
       var b = term._core.buffer;
@@ -952,6 +965,7 @@
       case 'c': composing = body; updateComposition(); break;
       case 'x': clearSelection(); break;
       case 'a': term.selectAll(); finishSelection(); break;
+      case 'V': repaint(); break;
       case 'o': if (inputEnabled) term.focus(); break;
       case 'O': if (term.textarea) term.textarea.blur(); break;
       case 'Q': if (search) runSearch(body); break;
@@ -1101,6 +1115,12 @@
         try { term.clearTextureAtlas(); term.refresh(0, term.rows - 1); } catch (e) { /* renderer gone */ }
       });
     } catch (e) { /* FontFaceSet events unsupported */ }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') return;
+      repaint();
+      requestAnimationFrame(repaint);   // again once the compositor is back
+    });
 
     window.__wmuxTerm = term;   // debugging aid (chrome://inspect in debug builds)
     settle();

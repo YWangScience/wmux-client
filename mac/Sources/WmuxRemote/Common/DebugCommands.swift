@@ -97,7 +97,8 @@ enum DebugCommands {
         var left = webs.count
         let js = "(function(){var t=window.__wmuxTerm;if(!t)return '';var b=t.buffer.active,o=[];" +
             "for(var i=Math.max(0,b.length-6);i<b.length;i++){var l=b.getLine(i);o.push(l?l.translateToString(true):'')}" +
-            "return t.cols+'x'+t.rows+' font '+t.options.fontSize+' bg '+t.options.theme.background+'\\n'+o.join('\\n')})()"
+            "var rs=t._core&&t._core._renderService;var info=' vis '+document.visibilityState+' paused '+(rs&&rs._isPaused)+' renderer '+(rs&&rs._renderer&&rs._renderer.value&&rs._renderer.value.constructor.name)+' canvases '+document.querySelectorAll('canvas').length+' vp '+b.viewportY+'/'+b.baseY+'/'+b.length+' wrap '+document.body.clientWidth+'x'+document.body.clientHeight;" +
+            "return t.cols+'x'+t.rows+' font '+t.options.fontSize+' bg '+t.options.theme.background+info+'\\n'+o.join('\\n')})()"
         func finish() {
             if let d = try? JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys]) {
                 try? d.write(to: URL(fileURLWithPath: file + ".buf"))
@@ -109,7 +110,9 @@ enum DebugCommands {
             let frame = w.convert(w.bounds, to: nil)
             w.evaluateJavaScript(js) { result, _ in
                 MainActor.assumeIsolated {
+                    let bridge = (w.host.map { "hostReady=\($0.ready) destroyed=\($0.destroyed) " + $0.controller.debugState($0) }) ?? "no host"
                     out[sid] = ["frame": "\(Int(frame.minX)),\(Int(frame.minY)) \(Int(frame.width))x\(Int(frame.height))",
+                                "bridge": bridge,
                                 "text": (result as? String) ?? ""]
                     left -= 1
                     if left == 0 { finish() }

@@ -31,8 +31,18 @@ struct PaneDetailView: View {
             .toolbarBackground(.visible, for: .windowToolbar)
             .toolbarColorScheme(isDark ? .dark : .light, for: .windowToolbar)
             // Every visible tile asks for its size again when the window comes to the front.
-            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { n in
                 fleet.reassertSizes()
+                if (n.object as? NSWindow) === fleet.window { fleet.repaintVisible() }
+            }
+            // Back into view (launched behind other windows, another Space, unlocked screen, app
+            // re-activated): a hidden page paints nothing, so redraw what arrived meanwhile.
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification)) { n in
+                guard let w = n.object as? NSWindow, w === fleet.window, w.occlusionState.contains(.visible) else { return }
+                fleet.repaintVisible()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                fleet.repaintVisible()
             }
             .task(id: themeName) { TerminalController.currentTheme = themeName }
             .alert(L10n.t("pane_close_title", row.map { fleet.nameOf($0) } ?? (pane?.sessionId ?? "")), isPresented: $confirmClose) {

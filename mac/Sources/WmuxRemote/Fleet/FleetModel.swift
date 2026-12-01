@@ -629,6 +629,11 @@ final class FleetModel {
         )
     }
 
+    /// The window came into view: every visible terminal redraws.
+    func repaintVisible() {
+        for id in visibleSessionIds { panes[id]?.controller.repaint() }
+    }
+
     /// The window came to the front: every visible tile asks for its size again.
     func reassertSizes() {
         for id in visibleSessionIds { panes[id]?.reassertSize() }

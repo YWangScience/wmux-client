@@ -12,6 +12,12 @@ struct GridSize: Equatable, Hashable {
 protocol TerminalPageHost: AnyObject {
     /// Deliver page messages (terminal.js protocol) in order, in one batch.
     func postToPage(_ messages: [String])
+    /// The page has booted and takes messages.
+    var isPageReady: Bool { get }
+}
+
+private struct WeakHost {
+    weak var ref: TerminalPageHost?
 }
 
 /// Drives one terminal emulator (xterm.js in a WKWebView). Port of the Android
@@ -139,6 +145,10 @@ final class TerminalController {
 
     func onSearchResult(index: Int, count: Int) { searchResult = (index, count) }
 
+    /// Redraw the whole screen (the window came back into view: a hidden page may not have painted
+    /// what arrived meanwhile).
+    func repaint() { command("V") }
+
     /// Ask the page for something that is not output (e.g. "p<text>" paste, "o" focus).
     func command(_ msg: String) {
         if viewReady { outbox.append(.cmd(msg)) }
@@ -161,25 +171,54 @@ final class TerminalController {
     @ObservationIgnored private var replayBytes = 0
     @ObservationIgnored private var fixedGrid: GridSize?
     @ObservationIgnored private weak var host: TerminalPageHost?
+    /// Every live view of this terminal, oldest first (normally one; two during a layout change).
+    @ObservationIgnored private var views: [WeakHost] = []
     @ObservationIgnored private var viewReady = false
     @ObservationIgnored private var flushScheduled = false
     @ObservationIgnored private var lastFlushAt: TimeInterval = 0
 
+    /// Test builds' `buffer` probe: the bridge state as the controller sees it.
+    func debugState(_ h: TerminalPageHost?) -> String {
+        "attachedHere=\(host != nil && host === h) hostSet=\(host != nil) viewReady=\(viewReady) replay=\(replayBytes) outbox=\(outbox.count)"
+    }
+
+    /// A view of this terminal was created: it becomes the one the output goes to.
     func attach(_ h: TerminalPageHost) {
+        views.removeAll { $0.ref == nil || $0.ref === h }
+        views.append(WeakHost(ref: h))
         host = h
         viewReady = false
         outbox.removeAll()
     }
 
+    /// A view of this terminal is going away. SwiftUI can build a terminal's new view (a layout
+    /// change: the single tile shown at launch → the computer's split) before it tears the old one
+    /// down, in either order; if the one going away was the current one, the newest view still
+    /// alive takes over — otherwise that view would stay empty (a black pane) for good.
     func detach(_ h: TerminalPageHost) {
+        views.removeAll { $0.ref == nil || $0.ref === h }
         guard host === h else { return }
         host = nil
         viewReady = false
         outbox.removeAll()
+        handOver()
+    }
+
+    /// The current view is gone: hand everything to the newest view still alive (replayed at once
+    /// if its page has booted, else when it does).
+    private func handOver() {
+        views.removeAll { $0.ref == nil }
+        guard host == nil, let next = views.last?.ref else { return }
+        host = next
+        viewReady = false
+        outbox.removeAll()
+        if next.isPageReady { onViewReady(next) }
     }
 
     /// The page finished booting: replay the whole state in order.
     func onViewReady(_ h: TerminalPageHost) {
+        // The current view went away without a detach (released): this one takes over.
+        if host == nil, views.contains(where: { $0.ref === h }) { host = h }
         guard host === h else { return }
         viewReady = true
         outbox.removeAll()
@@ -229,6 +268,7 @@ final class TerminalController {
     private func flush() {
         flushScheduled = false
         lastFlushAt = ProcessInfo.processInfo.systemUptime
+        if host == nil { handOver() }
         guard let h = host, viewReady, !outbox.isEmpty else { return }
         var budget = Self.frameBudgetBytes
         var batch: [String] = []

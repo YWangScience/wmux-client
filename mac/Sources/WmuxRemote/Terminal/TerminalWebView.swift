@@ -91,8 +91,9 @@ final class TerminalWebHost: NSObject, TerminalPageHost, WKNavigationDelegate, W
     let webView: TerminalWKWebView
     let controller: TerminalController
     private let onInput: (Data) -> Void
-    private var ready = false
-    private var destroyed = false
+    private(set) var ready = false
+    private(set) var destroyed = false
+    var isPageReady: Bool { ready && !destroyed }
     private(set) var inputEnabled = false
     /// This terminal is the focused tile: it takes the keyboard (one terminal at a time).
     private(set) var wantsFocus = true

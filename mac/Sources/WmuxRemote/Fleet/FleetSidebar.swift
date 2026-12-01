@@ -9,6 +9,7 @@ struct FleetSidebar: View {
     @State private var renaming: SessionRow?
     @State private var closing: SessionRow?
     @State private var renamingGroup: WorkspaceGroup?
+    @State private var revealedRestored = false
 
     var body: some View {
         let groups = fleet.groups
@@ -21,6 +22,7 @@ struct FleetSidebar: View {
                 fleet.select(id)
             }
         )
+        ScrollViewReader { proxy in
         List(selection: selection) {
             if let err = fleet.pollError {
                 Banner(systemImage: "icloud.slash", text: err, color: StatusColors.permission)
@@ -82,6 +84,15 @@ struct FleetSidebar: View {
         // No scroller in the sidebar: the list refreshes every few seconds and overlay scrollers
         // flash on every change, so the knob kept popping in and out. Wheel/trackpad still scroll.
         .scrollIndicators(.never)
+        // The selection restored at launch (or picked from the keyboard, an approval, a tile) may be
+        // below the fold: bring it into view. A row already visible does not move.
+        .onChange(of: fleet.selectedSessionId) { _, id in reveal(id, proxy) }
+        .onChange(of: fleet.sessions.map(\.id)) { _, ids in
+            guard !revealedRestored, let id = fleet.selectedSessionId, ids.contains(id) else { return }
+            revealedRestored = true
+            reveal(id, proxy)
+        }
+        }
         .sheet(item: $renamingGroup) { g in
             RenameGroupSheet(original: g.name ?? L10n.t("fleet_no_workspace"),
                              current: fleet.groupName(g) ?? "") { name in
@@ -104,6 +115,12 @@ struct FleetSidebar: View {
         } message: { _ in
             Text(L10n.t("pane_close_body"))
         }
+    }
+
+    private func reveal(_ id: String?, _ proxy: ScrollViewProxy) {
+        guard let id, fleet.sessions.contains(where: { $0.id == id }) else { return }
+        // After this update's layout, so a row that just appeared can be scrolled to.
+        DispatchQueue.main.async { proxy.scrollTo(id) }
     }
 
     @ViewBuilder
