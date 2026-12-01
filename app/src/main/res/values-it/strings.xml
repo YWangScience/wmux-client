@@ -302,6 +302,7 @@
     <string name="settings_app_icon">Icona dell\'app</string>
     <string name="about_title">Informazioni su wmux Remote</string>
     <string name="about_tagline">Un client remoto per wmux</string>
+    <string name="about_source_code">Codice sorgente</string>
     <string name="about_version">Versione %1$s (%2$d)</string>
     <string name="about_licenses">Licenze open source</string>
     <string name="about_license_mit">Licenza MIT</string>

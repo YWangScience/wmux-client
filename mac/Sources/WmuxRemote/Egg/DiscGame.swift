@@ -44,9 +44,9 @@ final class DiscGame {
     var centerY: Double { Self.height * 0.38 }
     var handRestX: Double { Self.width / 2 }
     var handRestY: Double { Self.height - discR - 14 }
-    /// While aiming, the held disc's centre stays below this line (a throw, not a placement).
-    var handMinY: Double { centerY + targetR + discR * 0.25 }
     static let discCount = 3
+    /// A drag that moved the held disc less than this (points) puts it back in the hand.
+    static let slop = 6.0
 
     // State.
     private(set) var phase: Phase = .aiming
@@ -67,6 +67,10 @@ final class DiscGame {
 
     @ObservationIgnored private var grabDX = 0.0
     @ObservationIgnored private var grabDY = 0.0
+    @ObservationIgnored private var dragStartX = 0.0
+    @ObservationIgnored private var dragStartY = 0.0
+    /// Test only (`eggslow <n>` debug command): run the game n× slower, for screenshots.
+    @ObservationIgnored var timeScale = 1.0
     @ObservationIgnored private var ignoringGesture = false
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var lastTick: CFTimeInterval?
@@ -110,11 +114,14 @@ final class DiscGame {
             handAppear = 1
             grabDX = h.x - start.x
             grabDY = h.y - start.y
+            dragStartX = h.x
+            dragStartY = h.y
             samples = []
         }
         guard var h = hand else { return }
+        // Anywhere on the field: placing a disc is allowed, so is throwing it.
         h.x = min(max(location.x + grabDX, discR), Self.width - discR)
-        h.y = min(max(location.y + grabDY, handMinY), Self.height - discR)
+        h.y = min(max(location.y + grabDY, discR), Self.height - discR)
         hand = h
         samples.append((time, location.x, location.y))
         // Keep ~0.25 s of samples (the trail and the release velocity).
@@ -132,10 +139,12 @@ final class DiscGame {
         throwHand(vx: v.vx, vy: v.vy)
     }
 
-    /// Release the held disc with a velocity (pt/s). Too gentle a release springs back to the hand.
-    func throwHand(vx: Double, vy: Double) {
+    /// Release the held disc with a velocity (pt/s): it drops onto the board where it is and slides
+    /// with that velocity (a slow release simply places it, a flick throws it). A drag that barely
+    /// moved the disc puts it back in the hand.
+    func throwHand(vx: Double, vy: Double, force: Bool = false) {
         guard phase == .aiming, var h = hand else { return }
-        if hypot(vx, vy) < 60 {
+        if !force, hypot(h.x - dragStartX, h.y - dragStartY) < Self.slop {
             h.x = handRestX
             h.y = handRestY
             hand = h
@@ -144,6 +153,9 @@ final class DiscGame {
             return
         }
         DiscPhysics.launch(&h, vx: vx, vy: vy, bounds: bounds)
+        h.releaseAge = 0
+        h.restAge = -1
+        h.seed = Double.random(in: 0..<(2 * Double.pi))
         thrown.append(Thrown(id: thrown.count, body: h))
         hand = nil
         phase = .sliding
@@ -158,16 +170,45 @@ final class DiscGame {
 
     // MARK: test hooks
 
-    /// Place the remaining discs in the optimal arrangement (test-only debug command).
+    /// Drop all three discs on the best symmetric arrangement (`Coverage.optimalThree`; test-only
+    /// debug command). They fall, land and settle like placed discs.
     func solve(rotation: Double = Double.pi / 2) {
         let opt = Coverage.optimalThree(targetR: targetR, r: discR, rotation: rotation)
         thrown = opt.enumerated().map { i, d in
-            Thrown(id: i, body: DiscBody(x: centerX + d.x, y: centerY + d.y, r: discR))
+            var b = DiscBody(x: centerX + d.x, y: centerY + d.y, r: discR)
+            b.releaseAge = 0
+            b.seed = Double.random(in: 0..<(2 * Double.pi))
+            return Thrown(id: i, body: b)
         }
         hand = nil
         dragging = false
         phase = .sliding
+        updateCoverage()
         startTicking()
+    }
+
+    /// Test only: pick up the waiting disc and hold it with its centre at (x, y) (field points).
+    func debugHold(x: Double, y: Double) {
+        guard phase == .aiming, let h = hand else { return }
+        if !dragging {
+            dragging = true
+            handAppear = 1
+            dragStartX = h.x
+            dragStartY = h.y
+            grabDX = 0
+            grabDY = 0
+            samples = []
+        }
+        dragChanged(start: CGPoint(x: h.x, y: h.y), location: CGPoint(x: x, y: y), time: CACurrentMediaTime())
+    }
+
+    /// Test only: let go of a held disc with a velocity (pt/s); 0 0 places it.
+    func debugRelease(vx: Double, vy: Double) {
+        guard dragging else { return }
+        dragging = false
+        ignoringGesture = false
+        samples = []
+        throwHand(vx: vx, vy: vy)
     }
 
     func stateDump() -> [String: Any] {
@@ -175,7 +216,11 @@ final class DiscGame {
             "phase": "\(phase)",
             "coverage": coverage,
             "shown": shownCoverage,
-            "thrown": thrown.map { ["x": $0.body.x, "y": $0.body.y, "resting": $0.body.resting] },
+            "thrown": thrown.map { t -> [String: Any] in
+                let p = DiscFx.pose(held: false, releaseAge: t.body.releaseAge, restAge: t.body.restAge, seed: t.body.seed)
+                return ["x": t.body.x, "y": t.body.y, "resting": t.body.resting, "height": p.height,
+                        "tilt": p.tilt, "settled": p.settled]
+            },
             "hand": hand.map { ["x": $0.x, "y": $0.y] } ?? NSNull(),
             "result": result.map { ["score": $0.score, "best": $0.best, "newBest": $0.newBest, "perfect": $0.perfect] } ?? NSNull(),
             "confetti": confetti.count,
@@ -207,7 +252,7 @@ final class DiscGame {
 
     private func tick() {
         let now = CACurrentMediaTime()
-        let dt = lastTick.map { min(now - $0, 0.05) } ?? (1.0 / 60)
+        let dt = (lastTick.map { min(now - $0, 0.05) } ?? (1.0 / 60)) * timeScale
         lastTick = now
         var busy = false
 
@@ -216,21 +261,41 @@ final class DiscGame {
             busy = true
         }
 
-        if phase == .sliding {
-            var moving = false
-            for i in thrown.indices where !thrown[i].body.resting {
-                if DiscPhysics.advance(&thrown[i].body, dt: dt, bounds: bounds) { moving = true }
+        // Every thrown disc: its fall / wobble clock and, while it slides, its physics.
+        var moved = false
+        var landed = true
+        var settled = true
+        if phase != .finished {
+            var all = thrown
+            for i in all.indices {
+                var b = all[i].body
+                if b.releaseAge >= 0 { b.releaseAge += dt }
+                if !b.resting {
+                    DiscPhysics.advance(&b, dt: dt, bounds: bounds)
+                    moved = true
+                }
+                if b.resting { b.restAge = b.restAge < 0 ? 0 : b.restAge + dt }
+                if !b.resting || b.releaseAge < DiscFx.fallTime { landed = false }
+                if !DiscFx.pose(held: false, releaseAge: b.releaseAge, restAge: b.restAge, seed: b.seed).settled { settled = false }
+                all[i].body = b
             }
-            updateCoverage()
-            if moving {
-                busy = true
-            } else if thrown.count >= Self.discCount {
-                finish()
-                busy = !confetti.isEmpty
-            } else {
-                phase = .aiming
-                newHand()
-                busy = true
+            if !all.isEmpty { thrown = all }
+            if moved { updateCoverage() }
+            if !settled { busy = true }
+        }
+
+        // The next disc comes as soon as the last one has landed and stopped; the round is scored
+        // only once every disc has finished wobbling.
+        if phase == .sliding {
+            busy = true
+            if landed {
+                if thrown.count < Self.discCount {
+                    phase = .aiming
+                    newHand()
+                } else if settled {
+                    finish()
+                    busy = !confetti.isEmpty
+                }
             }
         }
 

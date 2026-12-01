@@ -55,7 +55,10 @@ struct AboutView: View {
     @State private var showLicenses = false
     private var taps: AboutTaps { AboutTaps.shared }
 
-    static let sourceURL = URL(string: "https://github.com/openwong2kim/wmux")!
+    /// This app's source repository (the "Source code" link).
+    static let sourceURL = URL(string: "https://github.com/YWangScience/wmux-client")!
+    /// wmux itself, credited under "Open-source software".
+    static let wmuxURL = URL(string: "https://github.com/openwong2kim/wmux")!
 
     private var version: String {
         let info = Bundle.main.infoDictionary ?? [:]
@@ -99,12 +102,17 @@ struct AboutView: View {
 
             Text(L10n.t("about_tagline"))
                 .font(.body)
-            HStack(spacing: 4) {
-                Text(L10n.t("about_source") + ":").foregroundStyle(.secondary)
-                Link("github.com/openwong2kim/wmux", destination: Self.sourceURL)
+            Link(destination: Self.sourceURL) {
+                Label(L10n.t("about_source"), systemImage: "arrow.up.right.square")
             }
-            .font(.callout)
-            .padding(.top, 4)
+            .font(.callout.weight(.medium))
+            .padding(.top, 6)
+            .help(Self.sourceURL.absoluteString)
+            Text(Self.sourceURL.host.map { $0 + Self.sourceURL.path } ?? Self.sourceURL.absoluteString)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .padding(.top, 1)
 
             if unlocked {
                 Label(L10n.t("about_best", Coverage.format(best)), systemImage: "trophy.fill")
@@ -121,6 +129,14 @@ struct AboutView: View {
                     GridRow {
                         Text(name)
                         Text(license).foregroundStyle(.secondary)
+                    }
+                    if name == "wmux" {
+                        GridRow {
+                            Link("github.com/openwong2kim/wmux", destination: Self.wmuxURL)
+                                .lineLimit(1)
+                                .gridCellColumns(2)
+                                .padding(.leading, 10)
+                        }
                     }
                 }
             }

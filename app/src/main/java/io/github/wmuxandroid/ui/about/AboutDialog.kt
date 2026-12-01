@@ -70,13 +70,17 @@ import io.github.wmuxandroid.WmuxApp
 import io.github.wmuxandroid.egg.AppIcon
 import io.github.wmuxandroid.egg.AppIcons
 
-const val WMUX_SOURCE_URL = "https://github.com/openwong2kim/wmux"
+/** This app's source repository (the About page's "Source code" link). */
+const val SOURCE_URL = "https://github.com/YWangScience/wmux-client"
+
+/** wmux itself, credited in the licenses list. */
+const val WMUX_URL = "https://github.com/openwong2kim/wmux"
 
 /** Taps on the version that start the game, and the longest pause between two of them. */
 private const val TAPS_TO_PLAY = 5
 private const val TAP_WINDOW_MS = 3_000L
 
-private data class Credit(val name: String, @StringRes val license: Int, val file: String)
+private data class Credit(val name: String, @StringRes val license: Int, val file: String, val url: String? = null)
 
 private val CREDITS = listOf(
     Credit("xterm.js", R.string.about_license_mit, "xterm.js-LICENSE.txt"),
@@ -84,7 +88,7 @@ private val CREDITS = listOf(
     Credit("Noto Sans Symbols / Math", R.string.about_license_ofl, "NotoSans-Symbols-Math-OFL.txt"),
     Credit("DejaVu Sans Mono", R.string.about_license_dejavu, "DejaVu-LICENSE.txt"),
     Credit("Symbols Nerd Font", R.string.about_license_mit, "SymbolsNerdFont-LICENSE.txt"),
-    Credit("wmux", R.string.about_license_mit, "wmux-LICENSE.txt"),
+    Credit("wmux", R.string.about_license_mit, "wmux-LICENSE.txt", WMUX_URL),
 )
 
 /** The launcher icon [icon] as a bitmap (adaptive default icon included), for previews. */
@@ -185,11 +189,16 @@ fun AboutDialog(onDismiss: () -> Unit) {
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(8.dp))
-                    TextButton(onClick = { runCatching { uri.openUri(WMUX_SOURCE_URL) } }) {
-                        Text(WMUX_SOURCE_URL.removePrefix("https://"))
+                    TextButton(onClick = { runCatching { uri.openUri(SOURCE_URL) } }) {
+                        Text(stringResource(R.string.about_source_code))
                         Spacer(Modifier.size(6.dp))
                         Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                     }
+                    Text(
+                        SOURCE_URL.removePrefix("https://"),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     best?.let { b ->
                         Spacer(Modifier.height(8.dp))
                         Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.tertiaryContainer) {
@@ -234,6 +243,14 @@ fun AboutDialog(onDismiss: () -> Unit) {
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
+                                    c.url?.let { link ->
+                                        Text(
+                                            link.removePrefix("https://"),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.clickable { runCatching { uri.openUri(link) } },
+                                        )
+                                    }
                                 }
                             }
                         }

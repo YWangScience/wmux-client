@@ -298,6 +298,7 @@
     <string name="settings_app_icon">앱 아이콘</string>
     <string name="about_title">wmux Remote 정보</string>
     <string name="about_tagline">wmux용 원격 클라이언트</string>
+    <string name="about_source_code">소스 코드</string>
     <string name="about_version">버전 %1$s (%2$d)</string>
     <string name="about_licenses">오픈 소스 라이선스</string>
     <string name="about_license_mit">MIT 라이선스</string>

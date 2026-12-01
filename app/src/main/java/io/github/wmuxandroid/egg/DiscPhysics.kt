@@ -10,6 +10,12 @@ class Body(var x: Float, var y: Float, var r: Float) {
     var vy = 0f
     var resting = true
     val speed: Float get() = hypot(vx, vy)
+
+    // Look only (see DiscFx): seconds since release (< 0 while in the hand), seconds since the
+    // slide stopped (< 0 while sliding), and the initial wobble axis.
+    var releaseAge = -1f
+    var restAge = -1f
+    var seed = 0f
 }
 
 /** Play-field bounds the discs bounce off (their edge, not their centre). */

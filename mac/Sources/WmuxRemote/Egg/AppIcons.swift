@@ -178,10 +178,15 @@ enum EggPalette {
     }
 
     static func disc(_ i: Int, dark: Bool) -> Color {
+        let c = discRGB(i, dark: dark)
+        return Color(red: c.0, green: c.1, blue: c.2)
+    }
+
+    /// The i-th disc colour as sRGB components (for the shading gradients).
+    static func discRGB(_ i: Int, dark: Bool) -> (Double, Double, Double) {
         let light: [(Double, Double, Double)] = [(0.95, 0.40, 0.40), (0.10, 0.68, 0.64), (0.47, 0.40, 0.94)]
         let darkC: [(Double, Double, Double)] = [(1.00, 0.48, 0.46), (0.24, 0.82, 0.76), (0.62, 0.56, 1.00)]
-        let c = (dark ? darkC : light)[((i % 3) + 3) % 3]
-        return Color(red: c.0, green: c.1, blue: c.2)
+        return (dark ? darkC : light)[((i % 3) + 3) % 3]
     }
 
     static let target = StatusColors.accent

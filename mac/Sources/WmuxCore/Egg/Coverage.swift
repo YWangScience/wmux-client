@@ -19,9 +19,12 @@ public enum Coverage {
     /// Angles sampled around the target centre (the spec asks for at least 2048).
     public static let defaultAngles = 2048
 
-    /// Disc radius relative to the target radius: √3/2 ≈ 0.866 is the minimum for three equal discs
-    /// to cover a circle, so 100 % is possible but needs precision.
-    public static let discRatio = 0.89
+    /// The game's disc radius relative to the target's. Three discs need at least ≈ 0.845 R to be
+    /// able to reach the shown 100.0 % (≥ 99.9 % exactly, see `displayPercent`); at 0.846 R the best
+    /// symmetric layout covers ≈ 99.913 %, so a perfect score needs every disc within ~0.5 % of R of
+    /// its ideal spot (√3/2 ≈ 0.866 R would be needed to cover the circle completely).
+    /// Same value as the Android app's `Coverage.DISC_RATIO`.
+    public static let discRatio = 0.846
 
     /// Fraction (0…1) of the target circle of radius `targetR` (centred at the origin) covered by the
     /// union of `discs`. Exact along each ray, integrated over `angles` rays in polar coordinates:
@@ -114,14 +117,137 @@ public enum Coverage {
         return f.string(from: NSNumber(value: shown / 100)) ?? String(format: "%.1f%%", shown)
     }
 
-    /// The optimal way to cover a circle of radius `targetR` with three equal discs: centres at the
-    /// midpoints of the sides of the inscribed equilateral triangle (distance R/2), each of radius
-    /// `r` (√3/2·R is the minimum). Used by tests and the test-only "solve" debug command.
-    public static func optimalThree(targetR: Double, r: Double, rotation: Double = Double.pi / 2) -> [Disc] {
-        (0..<3).map { i in
+    /// The best symmetric way to cover a circle of radius `targetR` with three equal discs of radius
+    /// `r`: centres 120° apart at `distance` from the target centre. For r ≥ √3/2·R the classic
+    /// layout (distance R/2, the midpoints of the inscribed triangle's sides) covers everything; for
+    /// the game's smaller discs the best distance is found by `bestDistanceRatio` (≈ 0.511 R for
+    /// r = 0.846 R). Used by tests and the test-only "solve" debug command.
+    public static func optimalThree(targetR: Double, r: Double, rotation: Double = Double.pi / 2,
+                                    distance: Double? = nil) -> [Disc] {
+        let d = distance ?? targetR * bestDistanceRatio(r / targetR)
+        return (0..<3).map { i in
             let a = rotation + Double(i) * 2 * Double.pi / 3
-            return Disc(x: targetR / 2 * cos(a), y: targetR / 2 * sin(a), r: r)
+            return Disc(x: d * cos(a), y: d * sin(a), r: r)
         }
+    }
+
+    /// The centre distance (in units of R) that maximises the coverage of the symmetric 3-disc
+    /// layout with discs of radius `ratio`·R: a golden-section search over [0.3, 0.7] using `percent`.
+    public static func bestDistanceRatio(_ ratio: Double) -> Double {
+        func f(_ d: Double) -> Double {
+            percent(targetR: 1, discs: (0..<3).map { i in
+                let a = Double.pi / 2 + Double(i) * 2 * Double.pi / 3
+                return Disc(x: d * cos(a), y: d * sin(a), r: ratio)
+            })
+        }
+        let g = (5.0.squareRoot() - 1) / 2
+        var lo = 0.3, hi = 0.7
+        var a = hi - g * (hi - lo), b = lo + g * (hi - lo)
+        var fa = f(a), fb = f(b)
+        for _ in 0..<40 {
+            if fa < fb {
+                lo = a; a = b; fa = fb; b = lo + g * (hi - lo); fb = f(b)
+            } else {
+                hi = b; b = a; fb = fa; a = hi - g * (hi - lo); fa = f(a)
+            }
+        }
+        return (lo + hi) / 2
+    }
+}
+
+// MARK: - Look
+
+/// A disc's look at one instant (purely cosmetic: coverage always uses the true centre and radius).
+public struct DiscPose: Equatable, Sendable {
+    /// 0 = on the board, 1 = held above it.
+    public var height = 0.0
+    /// Drawn size relative to the true radius (held discs float larger, impact undershoots).
+    public var scale = 1.0
+    /// Signed tilt while settling: the disc is squashed by |tilt| along `axis`; the sign says which side dips.
+    public var tilt = 0.0
+    /// Tilt axis direction in radians (precesses while the disc wobbles).
+    public var axis = 0.0
+    /// Released, landed, stopped and done wobbling: only then is the round scored.
+    public var settled = false
+    public init() {}
+}
+
+/// "Cover the circle" look and feel, shared constants (same values as the Android app's
+/// egg/Coverage.kt `DiscFx`). Lengths are fractions of the disc radius r, times in seconds.
+///
+/// A held disc floats above the board (`heldScale`, wide faint shadow). On release it falls for
+/// `fallTime` (gravity ease-in, height = 1 − u²), lands with a small undershoot to `bounceScale`
+/// over `bounceTime`, and once it has stopped sliding it wobbles like a settling coin: a damped tilt
+/// oscillation at `wobbleFreq` Hz decaying at `wobbleDecay`/s and faded out over `wobbleTime`,
+/// drawn as a squash along an axis that precesses at `wobblePrecess` rad/s.
+public enum DiscFx {
+    public static let discAlpha = 0.55
+    public static let heldScale = 1.08
+    public static let fallTime = 0.26
+    public static let bounceTime = 0.16
+    public static let bounceScale = 0.97
+    public static let wobbleTime = 1.0
+    public static let wobbleFreq = 4.0
+    public static let wobbleTilt = 0.09
+    public static let wobbleDecay = 2.2
+    public static let wobblePrecess = 7.5
+
+    /// Light comes from the top left (unit vector towards the light, y down).
+    public static let lightX = -0.6
+    public static let lightY = -0.8
+
+    /// Drop shadow: offset away from the light, blur and strength, on the board → held.
+    public static let shadowRestOffset = 0.04
+    public static let shadowHeldOffset = 0.20
+    public static let shadowRestBlur = 0.10
+    public static let shadowHeldBlur = 0.42
+    public static let shadowHeldAlpha = 0.45
+    /// How far the shadow follows the tilt (× tilt × r).
+    public static let shadowTiltShift = 0.6
+
+    /// Specular glint: rest position (towards the light), radius, shift with tilt, streak with speed.
+    public static let glintX = -0.36
+    public static let glintY = -0.42
+    public static let glintR = 0.34
+    public static let glintTiltShift = 2.2
+    /// Glint elongation at full streak; full streak at `glintStreakSpeed` × short side per second.
+    public static let glintStreak = 0.9
+    public static let glintStreakSpeed = 2.0
+    /// How far a moving glint leans into the motion (× r at full streak).
+    public static let glintLead = 0.12
+
+    /// The pose of a disc. `held`: being dragged (only while `releaseAge` < 0). `releaseAge`: seconds
+    /// since it left the hand (< 0 while still in the hand). `restAge`: seconds since its slide
+    /// stopped (< 0 while sliding). `seed`: initial tilt axis (radians), random per throw.
+    public static func pose(held: Bool, releaseAge: Double, restAge: Double, seed: Double) -> DiscPose {
+        var out = DiscPose()
+        out.axis = seed
+        if releaseAge < 0 {
+            out.height = held ? 1 : 0
+            out.scale = 1 + (heldScale - 1) * out.height
+            return out
+        }
+        if releaseAge < fallTime {
+            let u = releaseAge / fallTime
+            out.height = 1 - u * u
+            out.scale = 1 + (heldScale - 1) * out.height
+            return out
+        }
+        out.height = 0
+        let impact = releaseAge - fallTime
+        out.scale = impact < bounceTime ? 1 - (1 - bounceScale) * sin(Double.pi * impact / bounceTime) : 1
+        if restAge < 0 { return out }
+        let w = min(impact, restAge)
+        if w >= wobbleTime {
+            out.axis = seed + wobblePrecess * wobbleTime
+            out.settled = impact >= bounceTime
+            return out
+        }
+        let f = w / wobbleTime
+        let env = exp(-wobbleDecay * w) * (1 - f * f * f * f)
+        out.tilt = wobbleTilt * env * cos(2 * Double.pi * wobbleFreq * w)
+        out.axis = seed + wobblePrecess * w
+        return out
     }
 }
 
@@ -136,6 +262,11 @@ public struct DiscBody: Equatable, Sendable {
     public var vy: Double = 0
     public var resting = true
     public var speed: Double { (vx * vx + vy * vy).squareRoot() }
+    // Look only (see DiscFx): seconds since release (< 0 while in the hand), seconds since the
+    // slide stopped (< 0 while sliding), and the initial wobble axis.
+    public var releaseAge = -1.0
+    public var restAge = -1.0
+    public var seed = 0.0
     public init(x: Double, y: Double, r: Double) {
         self.x = x
         self.y = y

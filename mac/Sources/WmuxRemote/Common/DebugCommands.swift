@@ -10,7 +10,8 @@ import WmuxCore
 ///   select <sessionId> | focus <tileId> | tab <tileId> <tabId> | mode mirror|single |
 ///   type <text> (key events to the key window's first responder) | key | font <delta> | dump
 ///   | settings | menu <n> [seconds] (pop up a main-menu submenu, for screenshots)
-///   | about | abouttap | game | throw <vx> <vy> | solve [rot] | eggdump | icon <id> | iconpicker | eggreset
+///   | about | abouttap | game | throw <vx> <vy> | solve [rot] | hold <x> <y> | release [<vx> <vy>] | place <x> <y>
+///   | eggslow <n> | eggdump | icon <id> | iconpicker | eggreset
 /// `dump` writes the window / layout / stream state as JSON to the state file.
 @MainActor
 enum DebugCommands {

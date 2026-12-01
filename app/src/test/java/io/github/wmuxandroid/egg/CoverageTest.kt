@@ -30,15 +30,42 @@ class CoverageTest {
         val discs = Coverage.optimalThree(r, sqrt(3.0) / 2 * r + 1e-6)
         assertTrue(Coverage.percent(r, discs) >= 99.99)
         assertTrue(Coverage.isPerfect(Coverage.percent(r, discs)))
-        // The game's r = 0.89 R has real slack.
+        // Larger discs have real slack.
         assertEquals(100.0, Coverage.percent(r, Coverage.optimalThree(r, 0.89 * r)), 1e-9)
     }
 
+    @Test fun gameRadiusCanJustReachTheShown100() {
+        assertEquals(0.846, Coverage.DISC_RATIO, 0.0)
+        val rr = Coverage.DISC_RATIO * r
+        // The best centre distance for r = 0.846 R is ≈ 0.511 R (not R/2).
+        val d = Coverage.bestDistanceRatio(Coverage.DISC_RATIO)
+        assertTrue("d = $d", d in 0.505..0.517)
+        val best = Coverage.percent(r, Coverage.optimalThree(r, rr))
+        assertTrue("best = $best", best >= 99.9 && best < 99.92)
+        assertTrue(Coverage.isPerfect(best))
+        // It is a maximum: nearby distances and the classic R/2 are not better.
+        for (dd in listOf(d - 0.01, d + 0.01, 0.5)) {
+            assertTrue(Coverage.percent(r, Coverage.optimalThree(r, rr, distance = dd * r)) <= best + 1e-9)
+        }
+        // Rotation does not matter.
+        assertEquals(best, Coverage.percent(r, Coverage.optimalThree(r, rr, rotation = 0.3)), 1e-3)
+        // A small error spoils it: one disc 3 % of R sideways off its spot.
+        val off = Coverage.optimalThree(r, rr).toMutableList()
+        off[0] = off[0].copy(x = off[0].x + 0.03 * r)
+        assertFalse(Coverage.isPerfect(Coverage.percent(r, off)))
+    }
+
     @Test fun threeDiscsJustTooSmallMissSomething() {
+        // r = 0.84 R cannot reach 99.9 % even in its best symmetric layout.
         val discs = Coverage.optimalThree(r, 0.84 * r)
         val p = Coverage.percent(r, discs)
         assertTrue("got $p", p < 99.9)
         assertFalse(Coverage.isPerfect(p))
+        assertFalse(Coverage.isPerfect(Coverage.percent(r, Coverage.optimalThree(r, 0.84 * r, distance = r / 2))))
+    }
+
+    @Test fun centredGameDisc() {
+        assertEquals(71.5716, Coverage.percent(r, listOf(Disc(0.0, 0.0, 0.846 * r))), 1e-6)
     }
 
     @Test fun offCentreDiscMatchesLensArea() {
