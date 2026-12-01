@@ -103,10 +103,16 @@ class SshTunnelManager internal constructor(
     internal suspend fun open(computerId: String, target: SshTarget, adopt: Session?): String {
         val t = mutex.withLock {
             val existing = tunnels[computerId]
-            if (adopt == null && existing != null && existing.isUsable() && existing.sameAs(target)) {
+            if (adopt == null && existing != null && existing.isUsable() && existing.sameAs(target) &&
+                existing.state.value !is TunnelState.Failed
+            ) {
                 existing
             } else {
                 existing?.shutdown()
+                // The state flow is shared per computer: clear a previous attempt's Failed before the
+                // new tunnel's awaitOpen() reads it (a retry after fixing authorized_keys would
+                // otherwise report the stale "refused this key").
+                flow(computerId).value = TunnelState.Connecting
                 Tunnel(computerId, target, adopt).also {
                     tunnels[computerId] = it
                     it.start()
