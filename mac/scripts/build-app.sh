@@ -65,8 +65,8 @@ fi
 cp "$icns" "$app/Contents/Resources/AppIcon.icns"
 
 # Marketing version and build number (keep in step with app/build.gradle.kts versionName/versionCode).
-short_version="0.2"
-version="3"
+short_version="0.3"
+version="4"
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
